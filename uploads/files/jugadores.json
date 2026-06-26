@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "titulo": "Jugadores y premios — Galope del Saber",
+    "nota": "El 'premio' es el grupo asignado. Solo se revela cuando el jugador queda 1° lugar. Faltan los jugadores 13 y 14.",
+    "total": 14
+  },
+  "jugadores": [
+    {
+      "id": 1,
+      "nombre": "Luz",
+      "caballoId": null,
+      "premio": "1° A",
+      "haGanado": false
+    },
+    {
+      "id": 2,
+      "nombre": "Lucero",
+      "caballoId": null,
+      "premio": "1° B",
+      "haGanado": false
+    },
+    {
+      "id": 3,
+      "nombre": "Sara",
+      "caballoId": null,
+      "premio": "2° A",
+      "haGanado": false
+    },
+    {
+      "id": 4,
+      "nombre": "Luis Alberto",
+      "caballoId": null,
+      "premio": "2° B",
+      "haGanado": false
+    },
+    {
+      "id": 5,
+      "nombre": "Yasmín",
+      "caballoId": null,
+      "premio": "3° A",
+      "haGanado": false
+    },
+    {
+      "id": 6,
+      "nombre": "Laura",
+      "caballoId": null,
+      "premio": "3° B",
+      "haGanado": false
+    },
+    {
+      "id": 7,
+      "nombre": "Silvia",
+      "caballoId": null,
+      "premio": "4° A",
+      "haGanado": false
+    },
+    {
+      "id": 8,
+      "nombre": "Javier",
+      "caballoId": null,
+      "premio": "4° B",
+      "haGanado": false
+    },
+    {
+      "id": 9,
+      "nombre": "Yesenia Juárez",
+      "caballoId": null,
+      "premio": "5° A",
+      "haGanado": false
+    },
+    {
+      "id": 10,
+      "nombre": "Lupita",
+      "caballoId": null,
+      "premio": "5° B",
+      "haGanado": false
+    },
+    {
+      "id": 11,
+      "nombre": "Yunuel",
+      "caballoId": null,
+      "premio": "6° A",
+      "haGanado": false
+    },
+    {
+      "id": 12,
+      "nombre": "Yesenia Briones",
+      "caballoId": null,
+      "premio": "6° B",
+      "haGanado": false
+    },
+    {
+      "id": 13,
+      "nombre": "PENDIENTE_13",
+      "caballoId": null,
+      "premio": "PENDIENTE",
+      "haGanado": false
+    },
+    {
+      "id": 14,
+      "nombre": "PENDIENTE_14",
+      "caballoId": null,
+      "premio": "PENDIENTE",
+      "haGanado": false
+    }
+  ]
+}

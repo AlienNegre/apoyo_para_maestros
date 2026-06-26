@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<template id="__bundler_thumbnail" data-bg-color="#060618">
+  <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" fill="#060618"/>
+    <text x="200" y="130" font-family="serif" font-size="72" font-weight="bold" fill="#FFD700" text-anchor="middle" letter-spacing="4">NADO</text>
+    <text x="200" y="200" font-family="serif" font-size="72" font-weight="bold" fill="#FFD700" text-anchor="middle" letter-spacing="4">DEL SABER</text>
+    <line x1="80" y1="220" x2="320" y2="220" stroke="#D4156B" stroke-width="3"/>
+  </svg>
+</template>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { overflow:hidden; }
+    @keyframes marqueeRun { from{background-position:0 0} to{background-position:28px 0} }
+    @keyframes galope {
+      0%,100%{transform:translateY(0) scaleY(1) scaleX(1)}
+      22%{transform:translateY(-7px) scaleY(1.05) scaleX(0.97)}
+      55%{transform:translateY(-4px) scaleY(0.96) scaleX(1.03)}
+      78%{transform:translateY(-8px) scaleY(1.04) scaleX(0.98)}
+    }
+    @keyframes punchIn {
+      0%{transform:scale(0.08) rotate(-12deg);opacity:0}
+      58%{transform:scale(1.32) rotate(4deg);opacity:1}
+      78%{transform:scale(0.93) rotate(-1.5deg)}
+      100%{transform:scale(1) rotate(0);opacity:1}
+    }
+    @keyframes stampIn {
+      0%{transform:scale(1.55) rotate(-3deg);opacity:0}
+      62%{transform:scale(0.96) rotate(1deg);opacity:1}
+      100%{transform:scale(1) rotate(0);opacity:1}
+    }
+    @keyframes brillo {
+      0%{background-position:-300% center}
+      100%{background-position:300% center}
+    }
+    @keyframes floatUp {
+      0%{transform:translateY(0);opacity:1}
+      100%{transform:translateY(-52px);opacity:0}
+    }
+    @keyframes lbEnter {
+      from{transform:scaleY(0)}
+      to{transform:scaleY(1)}
+    }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    @keyframes timerFlash { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    @keyframes revealFlash { 0%{opacity:0} 30%{opacity:0.9} 100%{opacity:0} }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
+    @keyframes connPop { 0%{transform:scale(0.7)} 60%{transform:scale(1.12)} 100%{transform:scale(1)} }
+    @keyframes spinDot { to{transform:rotate(360deg)} }
+    @keyframes caustic {
+      0%,100%{opacity:0.06;transform:scale(1) rotate(0deg)}
+      33%{opacity:0.13;transform:scale(1.08) rotate(3deg)}
+      66%{opacity:0.08;transform:scale(0.94) rotate(-2deg)}
+    }
+    @keyframes waterShimmer {
+      0%,100%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+    }
+    @keyframes waveLine {
+      0%{transform:translateX(0)}
+      100%{transform:translateX(-50%)}
+    }
+    @keyframes depthGlow {
+      0%,100%{box-shadow:0 0 18px rgba(0,150,255,0.18),inset 0 0 12px rgba(0,80,200,0.12)}
+      50%{box-shadow:0 0 32px rgba(0,180,255,0.32),inset 0 0 22px rgba(0,120,240,0.22)}
+    }
+    @keyframes swim {
+      0%,100%{transform:translateY(0) rotate(0deg)}
+      25%{transform:translateY(-6px) rotate(-3deg)}
+      75%{transform:translateY(6px) rotate(3deg)}
+    }
+    @keyframes bubbleRise {
+      0%{transform:translateY(0) translateX(0);opacity:0}
+      8%{opacity:0.58}
+      25%{transform:translateY(-25vh) translateX(5px)}
+      50%{transform:translateY(-50vh) translateX(-6px)}
+      75%{transform:translateY(-75vh) translateX(5px)}
+      90%{opacity:0.2}
+      100%{transform:translateY(-100vh) translateX(0);opacity:0}
+    }
+    @keyframes swimIdle {
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-3px)}
+    }
+  </style>
+</helmet>
+
+<div style="width:100vw;height:100vh;background:#060618;overflow:hidden;position:relative;font-family:'Barlow Condensed',sans-serif;color:#fff">
+
+  <!-- TOP LIGHTS -->
+  <div style="position:fixed;top:0;left:0;right:0;height:20px;z-index:500;pointer-events:none;background-image:radial-gradient(circle at 14px 10px,#FFD700 5px,rgba(255,215,0,0.22) 9px,transparent 13px);background-size:28px 20px;background-repeat:repeat-x;animation:marqueeRun 0.32s linear infinite"></div>
+  <!-- BOTTOM LIGHTS -->
+  <div style="position:fixed;bottom:0;left:0;right:0;height:20px;z-index:500;pointer-events:none;background-image:radial-gradient(circle at 14px 10px,#D4156B 5px,rgba(212,21,107,0.22) 9px,transparent 13px);background-size:28px 20px;background-repeat:repeat-x;animation:marqueeRun 0.32s linear infinite reverse"></div>
+  <!-- CONFETTI -->
+  <canvas id="confetti-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:600"></canvas>
+
+  <!-- ══════════ MODO JUGADOR (móvil) ══════════ -->
+  <sc-if value="{{ isPlayerMode }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#010d1f 0%,#021528 50%,#031c35 100%)">
+      <!-- Burbujas decorativas fondo teléfono -->
+      <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+        <div style="position:absolute;bottom:15%;left:8%;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(0,160,255,0.06),transparent 70%);animation:pulse 5s ease-in-out infinite"></div>
+        <div style="position:absolute;bottom:40%;right:6%;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,255,0.05),transparent 70%);animation:pulse 7s ease-in-out infinite 2s"></div>
+        <div style="position:absolute;top:25%;left:12%;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,rgba(0,180,255,0.07),transparent 70%);animation:pulse 4s ease-in-out infinite 1s"></div>
+        <svg viewBox="0 0 400 30" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:30px;opacity:0.15" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,15 Q50,5 100,15 Q150,25 200,15 Q250,5 300,15 Q350,25 400,15 L400,30 L0,30 Z" fill="#00A0FF"/>
+        </svg>
+      </div>
+
+      <!-- Header jugador -->
+      <div style="height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 18px;background:linear-gradient(90deg,rgba(0,10,30,0.95),rgba(0,20,50,0.95));border-bottom:1px solid rgba(0,140,255,0.18)">
+        <div style="width:13px;height:13px;border-radius:50%;background:{{ playerColor }};box-shadow:0 0 9px {{ playerColor }};flex-shrink:0"></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:0.05em;line-height:1">{{ playerName }}</div>
+        <div style="margin-left:auto;font-size:0.58rem;letter-spacing:0.18em;color:rgba(0,200,255,0.35);text-transform:uppercase">🐟 Nado del Saber</div>
+      </div>
+
+      <!-- Cuerpo jugador -->
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 18px;overflow:hidden">
+
+        <!-- Conectando -->
+        <sc-if value="{{ playerIsConnecting }}" hint-placeholder-val="{{ true }}">
+          <div style="text-align:center">
+            <div style="width:36px;height:36px;border:3px solid rgba(255,255,255,0.12);border-top-color:#D4156B;border-radius:50%;margin:0 auto 18px;animation:spinDot 0.8s linear infinite"></div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.1em;color:rgba(255,255,255,0.5)">CONECTANDO...</div>
+            <div style="margin-top:6px;font-size:0.65rem;color:rgba(255,255,255,0.2);letter-spacing:0.1em">SALA: {{ playerRoomCode }}</div>
+          </div>
+        </sc-if>
+
+        <!-- Error -->
+        <sc-if value="{{ playerIsError }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;max-width:280px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#E63946;letter-spacing:0.06em;margin-bottom:10px">ERROR DE CONEXION</div>
+            <div style="font-size:0.78rem;color:rgba(255,255,255,0.32);line-height:1.5">Verifica que el anfitrion haya activado el modo multijugador y que tengas internet.</div>
+          </div>
+        </sc-if>
+
+        <!-- Esperando -->
+        <sc-if value="{{ playerIsWaiting }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center">
+            {{ playerFishEl }}
+            <div style="margin-top:16px;font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:0.14em;color:rgba(0,200,255,0.5);animation:pulse 2.4s ease-in-out infinite">ESPERANDO LA PREGUNTA...</div>
+            <div style="margin-top:10px;padding:4px 14px;display:inline-block;background:rgba(0,30,80,0.6);border:1px solid rgba(0,140,255,0.2);border-radius:20px;font-size:0.65rem;color:rgba(0,180,255,0.5);letter-spacing:0.12em">POSICIÓN: {{ playerPosition }}/20</div>
+          </div>
+        </sc-if>
+
+        <!-- Pregunta activa -->
+        <sc-if value="{{ playerIsQuestion }}" hint-placeholder-val="{{ false }}">
+          <div style="width:100%;max-width:500px">
+            <!-- Timer bar -->
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+              <div style="flex:1;height:14px;background:rgba(0,30,80,0.7);border-radius:8px;overflow:hidden;border:1px solid rgba(0,120,255,0.22);box-shadow:inset 0 2px 6px rgba(0,0,0,0.5)">
+                <div style="height:100%;border-radius:8px;transition:width 0.08s linear,background 0.4s;width:{{ timerWidth }};background:{{ timerColor }};box-shadow:0 0 12px currentColor"></div>
+              </div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;min-width:28px;text-align:right;color:{{ timerColor }};text-shadow:0 0 12px currentColor">{{ timerSecs }}</div>
+            </div>
+            <!-- Categoría -->
+            <div style="display:inline-block;padding:3px 10px;background:rgba(0,140,255,0.12);border:1px solid rgba(0,160,255,0.25);border-radius:4px;font-size:0.6rem;letter-spacing:0.18em;color:rgba(0,200,255,0.7);margin-bottom:10px;text-transform:uppercase">{{ playerQCategory }}</div>
+            <!-- Pregunta -->
+            <div style="font-size:clamp(1.35rem,6vw,1.75rem);font-weight:700;color:#e8f4ff;margin-bottom:18px;line-height:1.38;text-wrap:pretty;text-shadow:0 1px 8px rgba(0,80,180,0.4)">{{ playerQText }}</div>
+            <!-- Botones 2x2 -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <sc-for list="{{ playerOpciones }}" as="op" hint-placeholder-count="4">
+                <button onClick="{{ op.handler }}" style="{{ op.bStyle }}">
+                  <span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;background:rgba(255,255,255,0.15);border-radius:5px;flex-shrink:0">{{ op.shapeEl }}</span>
+                  <span style="font-size:clamp(0.88rem,3.8vw,1.05rem);font-weight:700;line-height:1.2;font-family:'Barlow Condensed',sans-serif">{{ op.texto }}</span>
+                </button>
+              </sc-for>
+            </div>
+            <!-- Confirmación enviado -->
+            <sc-if value="{{ playerAnswered }}" hint-placeholder-val="{{ false }}">
+              <div style="text-align:center;margin-top:16px;padding:12px 16px;background:rgba(0,40,100,0.55);border:1px solid rgba(0,191,165,0.35);border-radius:12px;box-shadow:0 0 18px rgba(0,191,165,0.15),inset 0 1px 0 rgba(0,200,255,0.1)">
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:#00E5C8;letter-spacing:0.14em;text-shadow:0 0 10px rgba(0,200,180,0.5)">🐟 RESPUESTA ENVIADA</div>
+                <div style="font-size:0.68rem;color:rgba(0,200,255,0.45);margin-top:3px;letter-spacing:0.1em">👀 Ve la pantalla principal</div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- Resultado -->
+        <sc-if value="{{ playerIsResult }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,11vw,5.5rem);letter-spacing:0.05em;color:{{ playerResultColor }};line-height:1;text-shadow:0 0 35px {{ playerResultColor }}">{{ playerResultText }}</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,13vw,7rem);color:#FFD700;line-height:1;margin-top:4px">{{ playerAdvText }}</div>
+            <div style="margin-top:14px;font-size:0.7rem;color:rgba(255,255,255,0.26);letter-spacing:0.12em">POSICION: {{ playerPosition }}/20</div>
+            <div style="margin-top:20px;font-family:'Bebas Neue',sans-serif;font-size:clamp(1.2rem,5vw,1.8rem);color:rgba(255,255,255,0.5);letter-spacing:0.08em;animation:pulse 1.5s ease-in-out infinite">👀 VE LA PANTALLA</div>
+          </div>
+        </sc-if>
+
+        <!-- Sigues en carrera (no ganaste) -->
+        <sc-if value="{{ playerIsContinue }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:0 24px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,9vw,3.5rem);color:rgba(255,255,255,0.55);letter-spacing:0.06em;margin-bottom:16px">SIGUES EN CARRERA</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,7vw,2.8rem);color:#FFD700;letter-spacing:0.06em;animation:pulse 1.4s ease-in-out infinite">👀 VE LA PANTALLA</div>
+          </div>
+        </sc-if>
+
+        <!-- Ganaste -->
+        <sc-if value="{{ playerIsWon }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:0 20px">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,10vw,4rem);color:#FFD700;letter-spacing:0.08em;margin-bottom:14px;text-shadow:0 0 30px rgba(255,215,0,0.55)">¡GANASTE!</div>
+            <div style="font-size:0.88rem;color:rgba(255,255,255,0.45);letter-spacing:0.1em;margin-bottom:22px">Tu grupo asignado aparece en la pantalla principal</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,8vw,3rem);color:#fff;letter-spacing:0.06em;animation:pulse 1.2s ease-in-out infinite">👀 VE LA PANTALLA</div>
+          </div>
+        </sc-if>
+
+        <!-- Fin del juego -->
+        <sc-if value="{{ playerIsFinished }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:#FFD700;letter-spacing:0.08em;margin-bottom:8px">JUEGO TERMINADO</div>
+            <div style="font-size:0.8rem;color:rgba(255,255,255,0.3)">Gracias por participar</div>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ══════════ MODO HOST ══════════ -->
+  <sc-if value="{{ isHostMode }}" hint-placeholder-val="{{ true }}">
+
+    <!-- ═══ PORTADA ═══ -->
+    <sc-if value="{{ isPortada }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px 60px;overflow-y:auto;background:radial-gradient(ellipse 90% 80% at 50% 42%,#1d0c40 0%,#060618 65%))">
+        <!-- Agua en el fondo de portada -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:120px;pointer-events:none;overflow:hidden">
+          <div style="position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(180deg,transparent,rgba(0,40,120,0.32))"></div>
+          <svg viewBox="0 0 1200 40" preserveAspectRatio="none" style="position:absolute;bottom:40px;left:0;width:200%;height:24px;animation:waveLine 9s linear infinite" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,12 Q75,4 150,12 Q225,20 300,12 Q375,4 450,12 Q525,20 600,12 Q675,4 750,12 Q825,20 900,12 Q975,4 1050,12 Q1125,20 1200,12 L1200,40 L0,40 Z" fill="rgba(0,120,255,0.1)"/>
+          </svg>
+          <svg viewBox="0 0 1200 40" preserveAspectRatio="none" style="position:absolute;bottom:20px;left:0;width:200%;height:28px;animation:waveLine 12s linear infinite reverse" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,14 Q100,5 200,14 Q300,23 400,14 Q500,5 600,14 Q700,23 800,14 Q900,5 1000,14 Q1100,23 1200,14 L1200,40 L0,40 Z" fill="rgba(0,90,200,0.08)"/>
+          </svg>
+        </div>
+
+        <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1">
+          <div style="position:absolute;bottom:0;left:2%;width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 8s ease-in 0s infinite"></div>
+          <div style="position:absolute;bottom:0;left:6%;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 11s ease-in 2.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:10%;width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 9s ease-in 5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:14%;width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 13s ease-in 1s infinite"></div>
+          <div style="position:absolute;bottom:0;left:18%;width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 7s ease-in 7s infinite"></div>
+          <div style="position:absolute;bottom:0;left:22%;width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 10s ease-in 3.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:26%;width:4px;height:4px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 6s ease-in 9s infinite"></div>
+          <div style="position:absolute;bottom:0;left:30%;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 14s ease-in 0.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:34%;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 9s ease-in 4s infinite"></div>
+          <div style="position:absolute;bottom:0;left:38%;width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 7s ease-in 6.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:42%;width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 11s ease-in 2s infinite"></div>
+          <div style="position:absolute;bottom:0;left:46%;width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 8s ease-in 8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:50%;width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 10s ease-in 1.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:54%;width:4px;height:4px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 6s ease-in 5.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:58%;width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 12s ease-in 3s infinite"></div>
+          <div style="position:absolute;bottom:0;left:62%;width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 8s ease-in 7.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:66%;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 10s ease-in 0.8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:70%;width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 7s ease-in 4.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:74%;width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 13s ease-in 6s infinite"></div>
+          <div style="position:absolute;bottom:0;left:78%;width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 9s ease-in 2.2s infinite"></div>
+          <div style="position:absolute;bottom:0;left:82%;width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 11s ease-in 8.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:86%;width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 6s ease-in 1.8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:90%;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 8s ease-in 4.8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:94%;width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 12s ease-in 3.2s infinite"></div>
+          <div style="position:absolute;bottom:0;left:98%;width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 7s ease-in 6.8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:15%;width:19px;height:19px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 16s ease-in 10s infinite"></div>
+          <div style="position:absolute;bottom:0;left:45%;width:4px;height:4px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 5s ease-in 11s infinite"></div>
+          <div style="position:absolute;bottom:0;left:72%;width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 15s ease-in 9.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:33%;width:3px;height:3px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 5s ease-in 12s infinite"></div>
+          <div style="position:absolute;bottom:0;left:88%;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 17s ease-in 5.8s infinite"></div>
+        </div>
+        <!-- Logo -->
+        <div style="text-align:center">
+          <svg width="72" height="46" viewBox="0 0 100 70" style="margin-bottom:10px;display:block;margin-left:auto;margin-right:auto" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16,35 L1,18 L1,52 Z" fill="#FFD700"/>
+            <ellipse cx="53" cy="35" rx="35" ry="21" fill="#FFD700"/>
+            <path d="M34,15 Q50,-1 67,14" fill="none" stroke="#D4156B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M44,54 L57,67 L38,63 Z" fill="#D4156B"/>
+            <path d="M42,15 Q37,35 42,55" stroke="rgba(0,0,0,0.18)" fill="none" stroke-width="2.5"/>
+            <circle cx="75" cy="29" r="5" fill="white"/>
+            <circle cx="75.5" cy="29" r="2.5" fill="rgba(0,0,0,0.82)"/>
+            <ellipse cx="57" cy="30" rx="13" ry="7" fill="rgba(255,255,255,0.14)" transform="rotate(-12,57,30)"/>
+          </svg>
+          <div style="text-align:center">
+            <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.07em;line-height:1.05;display:flex;flex-direction:column;gap:0">
+              <span style="font-size:clamp(2.6rem,5.5vw,5rem);color:#FFD700;text-shadow:0 0 28px rgba(255,215,0,0.3),0 4px 0 rgba(90,50,0,0.8);display:block;animation:punchIn 0.6s cubic-bezier(0.16,1.4,0.3,1) 0.05s both">LA GRAN</span>
+              <span style="font-size:clamp(3.5rem,8vw,7.2rem);background:linear-gradient(90deg,#C8860A 0%,#FFD700 28%,#FFF9C4 50%,#FFD700 72%,#C8860A 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:300% auto;display:block;animation:punchIn 0.65s cubic-bezier(0.16,1.4,0.3,1) 0.22s both,brillo 3.4s linear 1.3s infinite">ASIGNACIÓN</span>
+              <span style="font-size:clamp(2.6rem,5.5vw,5rem);color:#D4156B;text-shadow:0 0 26px rgba(212,21,107,0.5),0 4px 0 rgba(75,0,28,0.78);display:block;animation:punchIn 0.6s cubic-bezier(0.16,1.4,0.3,1) 0.42s both">DE GRUPOS</span>
+            </div>
+          </div>
+          <div style="height:2px;background:linear-gradient(90deg,transparent,#D4156B 22%,#FFD700 50%,#D4156B 78%,transparent);margin:14px auto;width:60%;max-width:480px"></div>
+          <div style="font-size:clamp(0.75rem,1.4vw,0.95rem);color:rgba(255,255,255,0.28);margin-top:6px;letter-spacing:0.14em">Ciclo Escolar 2026 – 2027</div>
+        </div>
+
+        <!-- Stats -->
+        <div style="display:flex;gap:clamp(20px,5vw,64px);align-items:center;padding:14px 28px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px">
+          <div style="text-align:center"><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:#FFD700;line-height:1">15</div><div style="font-size:0.62rem;letter-spacing:0.18em;color:rgba(255,255,255,0.28);text-transform:uppercase;margin-top:3px">Maestros</div></div>
+          <div style="width:1px;height:28px;background:rgba(255,255,255,0.1)"></div>
+          <div style="text-align:center"><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:#FFD700;line-height:1">100</div><div style="font-size:0.62rem;letter-spacing:0.18em;color:rgba(255,255,255,0.28);text-transform:uppercase;margin-top:3px">Preguntas</div></div>
+          <div style="width:1px;height:28px;background:rgba(255,255,255,0.1)"></div>
+          <div style="text-align:center"><div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:#FFD700;line-height:1">15</div><div style="font-size:0.62rem;letter-spacing:0.18em;color:rgba(255,255,255,0.28);text-transform:uppercase;margin-top:3px">Grupos</div></div>
+        </div>
+
+        <!-- CTA buttons -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%">
+          <button onClick="{{ onIniciarQR }}" style="display:flex;align-items:center;justify-content:center;gap:13px;width:100%;max-width:420px;padding:22px 0;background:linear-gradient(135deg,#00C4AB 0%,#009880 100%);border:none;border-radius:10px;font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,3.2vw,2.5rem);letter-spacing:0.14em;color:#fff;cursor:pointer;box-shadow:0 7px 0 #005e50,0 14px 55px rgba(0,196,171,0.48),inset 0 1px 0 rgba(255,255,255,0.18);transition:transform 0.12s,box-shadow 0.12s" style-hover="transform:translateY(-3px);box-shadow:0 10px 0 #005e50,0 20px 65px rgba(0,196,171,0.62),inset 0 1px 0 rgba(255,255,255,0.18)" style-active="transform:translateY(5px);box-shadow:0 2px 0 #005e50,0 5px 20px rgba(0,196,171,0.3)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" opacity="0.88"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+            MULTIJUGADOR
+          </button>
+          <a href="Hoja de QRs.dc.html" style="display:inline-flex;align-items:center;gap:9px;padding:13px 36px;background:rgba(255,215,0,0.05);border:1.5px solid rgba(255,215,0,0.28);border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:clamp(0.95rem,1.6vw,1.2rem);letter-spacing:0.16em;color:rgba(255,215,0,0.58);text-decoration:none;transition:all 0.2s" style-hover="background:rgba(255,215,0,0.11);border-color:rgba(255,215,0,0.55);color:rgba(255,215,0,0.95)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2.2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2.2"/><path d="M14 17.5h7M17.5 14v7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            VER HOJA DE QRs
+          </a>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ═══ SALA ═══ -->
+    <sc-if value="{{ isSala }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:28px 36px 24px;background:linear-gradient(180deg,#010d1f 0%,#021830 55%,#031c38 100%)">
+        <!-- Caustics sala -->
+        <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+          <div style="position:absolute;top:10%;left:15%;width:35%;height:40%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,150,255,0.06),transparent 70%);animation:caustic 7s ease-in-out infinite"></div>
+          <div style="position:absolute;top:40%;right:10%;width:25%;height:30%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,180,255,0.05),transparent 70%);animation:caustic 9s ease-in-out infinite 3s"></div>
+          <svg viewBox="0 0 1200 28" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:200%;height:28px;opacity:0.12;animation:waveLine 10s linear infinite" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,14 Q150,4 300,14 Q450,24 600,14 Q750,4 900,14 Q1050,24 1200,14 L1200,28 L0,28 Z" fill="#00A0FF"/>
+          </svg>
+        </div>
+
+        <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1">
+          <div style="position:absolute;bottom:0;left:2%;width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 8s ease-in 0s infinite"></div>
+          <div style="position:absolute;bottom:0;left:6%;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 11s ease-in 2.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:10%;width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 9s ease-in 5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:14%;width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 13s ease-in 1s infinite"></div>
+          <div style="position:absolute;bottom:0;left:18%;width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 7s ease-in 7s infinite"></div>
+          <div style="position:absolute;bottom:0;left:22%;width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 10s ease-in 3.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:26%;width:4px;height:4px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 6s ease-in 9s infinite"></div>
+          <div style="position:absolute;bottom:0;left:30%;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 14s ease-in 0.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:34%;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 9s ease-in 4s infinite"></div>
+          <div style="position:absolute;bottom:0;left:38%;width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 7s ease-in 6.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:42%;width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 11s ease-in 2s infinite"></div>
+          <div style="position:absolute;bottom:0;left:46%;width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 8s ease-in 8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:50%;width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 10s ease-in 1.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:54%;width:4px;height:4px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 6s ease-in 5.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:58%;width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 12s ease-in 3s infinite"></div>
+          <div style="position:absolute;bottom:0;left:62%;width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 8s ease-in 7.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:66%;width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 10s ease-in 0.8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:70%;width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 7s ease-in 4.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:74%;width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 13s ease-in 6s infinite"></div>
+          <div style="position:absolute;bottom:0;left:78%;width:7px;height:7px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 9s ease-in 2.2s infinite"></div>
+          <div style="position:absolute;bottom:0;left:82%;width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 11s ease-in 8.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:86%;width:5px;height:5px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 6s ease-in 1.8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:90%;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 8s ease-in 4.8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:94%;width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 12s ease-in 3.2s infinite"></div>
+          <div style="position:absolute;bottom:0;left:98%;width:6px;height:6px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 7s ease-in 6.8s infinite"></div>
+          <div style="position:absolute;bottom:0;left:15%;width:19px;height:19px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 16s ease-in 10s infinite"></div>
+          <div style="position:absolute;bottom:0;left:45%;width:4px;height:4px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 5s ease-in 11s infinite"></div>
+          <div style="position:absolute;bottom:0;left:72%;width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 15s ease-in 9.5s infinite"></div>
+          <div style="position:absolute;bottom:0;left:33%;width:3px;height:3px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 5s ease-in 12s infinite"></div>
+          <div style="position:absolute;bottom:0;left:88%;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(0,200,255,0.2);background:rgba(0,170,255,0.04);animation:bubbleRise 17s ease-in 5.8s infinite"></div>
+        </div>
+        <!-- Header -->
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;flex-shrink:0">
+          <div>
+            <button onClick="{{ onIrAMenu }}" style="display:flex;align-items:center;gap:5px;padding:4px 10px 4px 7px;background:rgba(0,30,80,0.5);border:1px solid rgba(0,120,255,0.2);border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:0.68rem;letter-spacing:0.14em;color:rgba(0,180,255,0.5);cursor:pointer;margin-bottom:8px;transition:all 0.2s" style-hover="background:rgba(0,60,140,0.5);color:rgba(0,220,255,0.8)">
+              <svg width="10" height="10" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg"><path d="M7,1 L3,5 L7,9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+              MENU
+            </button>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:0.04em;color:#FFD700;line-height:1">Partida #{{ raceNum }}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:0.7rem;letter-spacing:0.14em;color:rgba(255,255,255,0.3);text-transform:uppercase">En bolsa</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:#00BFA5;line-height:1">{{ bolsaCount }}</div>
+          </div>
+        </div>
+
+        <!-- QR SECTION (modo multijugador) -->
+        <sc-if value="{{ showQRSection }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;flex-direction:column;min-height:0">
+            <!-- Room code header -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-shrink:0">
+              <div>
+                <div style="font-size:0.62rem;letter-spacing:0.22em;color:rgba(0,191,165,0.7);text-transform:uppercase;margin-bottom:2px">Codigo de sala</div>
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4rem);letter-spacing:0.35em;color:#FFD700;line-height:1">{{ roomCode }}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:0.65rem;letter-spacing:0.14em;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:2px">Conectados</div>
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:{{ connectedColor }};line-height:1">{{ connectedCount }}/{{ racePlayerCount }}</div>
+              </div>
+            </div>
+            <!-- QR grid -->
+            <div style="flex:1;overflow-y:auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:flex-start;align-content:flex-start">
+              <sc-for list="{{ qrRacePlayers }}" as="qp" hint-placeholder-count="5">
+                <div style="{{ qp.cardStyle }}">
+                  <img src="{{ qp.qrUrl }}" width="180" height="180" style="border-radius:7px;background:#fff;padding:4px;display:block;margin:0 auto" />
+                  <div style="margin-top:8px;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:{{ qp.color }};text-align:center;letter-spacing:0.04em">{{ qp.nombre }}</div>
+                  <div style="font-size:0.58rem;text-align:center;color:{{ qp.statusColor }};letter-spacing:0.1em;margin-top:2px">{{ qp.statusText }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- PROYECTOR SECTION (tarjetas + ganadores) -->
+        <sc-if value="{{ showProjectorSection }}" hint-placeholder-val="{{ true }}">
+          <div style="flex-shrink:0;margin-bottom:20px">
+            <div style="font-size:0.7rem;letter-spacing:0.2em;color:rgba(255,255,255,0.38);text-transform:uppercase;margin-bottom:12px">En carrera esta partida:</div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{ racePlayers }}" as="p" hint-placeholder-count="5">
+                <div style="{{ p.cardStyle }}">
+                  <div style="display:flex;align-items:center;gap:10px">
+                    {{ p.fishEl }}
+                    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.04em;line-height:1">{{ p.nombre }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{ hasGanadores }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;min-height:0;overflow:hidden">
+              <div style="font-size:0.7rem;letter-spacing:0.2em;color:rgba(255,215,0,0.65);text-transform:uppercase;margin-bottom:10px">Ya ganaron su grupo:</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;overflow-y:auto;max-height:100%">
+                <sc-for list="{{ ganadores }}" as="g" hint-placeholder-count="4">
+                  <div style="padding:8px 14px;background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.18);border-radius:5px;display:flex;align-items:center;gap:10px">
+                    <div style="width:7px;height:7px;border-radius:50%;background:{{ g.color }};flex-shrink:0"></div>
+                    <div style="font-weight:700;font-size:0.95rem">{{ g.nombre }}</div>
+                    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;color:#FFD700">{{ g.grupo }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <!-- CTA -->
+        <div style="margin-top:auto;padding-top:18px;display:flex;justify-content:center;flex-shrink:0">
+          <button onClick="{{ onIniciarCarrera }}" style="padding:16px 84px;background:linear-gradient(135deg,#00BFA5,#0099CC);border:none;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:0.08em;color:#fff;cursor:pointer;box-shadow:0 5px 0 #006e88,0 10px 40px rgba(0,180,220,0.4),0 0 0 1px rgba(0,220,255,0.2);transition:transform 0.1s,box-shadow 0.1s" style-hover="transform:translateY(-2px);box-shadow:0 7px 0 #006e88,0 14px 50px rgba(0,200,240,0.5)" style-active="transform:translateY(3px)">
+            🏊 INICIAR CARRERA
+          </button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ═══ CARRERA ═══ -->
+    <sc-if value="{{ isCarrera }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#010a1a 0%,#031525 40%,#041c35 100%)">
+        <!-- Header bar -->
+        <div style="height:50px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:linear-gradient(90deg,rgba(0,10,30,0.96),rgba(0,20,50,0.96));border-bottom:2px solid rgba(0,150,255,0.18);animation:depthGlow 4s ease-in-out infinite">
+          <div style="display:flex;align-items:center;gap:10px">
+            <button onClick="{{ onIrAMenu }}" style="display:flex;align-items:center;gap:4px;padding:3px 9px 3px 6px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:0.64rem;letter-spacing:0.14em;color:rgba(255,255,255,0.25);cursor:pointer;transition:all 0.2s" style-hover="background:rgba(255,255,255,0.09);color:rgba(255,255,255,0.55)">
+              <svg width="9" height="9" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg"><path d="M7,1 L3,5 L7,9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+              MENU
+            </button>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.16em;color:rgba(255,255,255,0.38)">NADO DEL SABER · PARTIDA #{{ raceNum }}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:150px;height:12px;background:rgba(0,30,80,0.7);border-radius:6px;overflow:hidden;border:1px solid rgba(0,120,255,0.22);box-shadow:inset 0 2px 6px rgba(0,0,0,0.5)">
+                <div style="height:100%;border-radius:6px;transition:width 0.08s linear,background 0.4s;width:{{ timerWidth }};background:{{ timerColor }};box-shadow:0 0 10px currentColor"></div>
+              </div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;min-width:22px;text-align:right;color:{{ timerColor }};transition:color 0.4s">{{ timerSecs }}</div>
+            </div>
+            <button onClick="{{ onSkip }}" style="padding:3px 10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:4px;font-size:0.66rem;letter-spacing:0.14em;color:rgba(255,255,255,0.3);cursor:pointer;font-family:'Barlow Condensed',sans-serif">SKIP</button>
+          </div>
+        </div>
+
+        <!-- Question / Result -->
+        <div style="flex-shrink:0;min-height:210px;background:linear-gradient(180deg,rgba(0,5,18,0.99) 0%,rgba(0,12,32,0.99) 100%);border-bottom:2px solid rgba(0,140,255,0.22);box-shadow:0 -4px 28px rgba(0,80,200,0.18)">
+          <sc-if value="{{ showQuestion }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:14px 20px 12px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+                <div style="padding:2px 10px;background:rgba(0,100,200,0.2);border:1px solid rgba(0,160,255,0.3);border-radius:4px;font-size:0.65rem;letter-spacing:0.16em;color:rgba(0,210,255,0.8);text-shadow:0 0 8px rgba(0,180,255,0.4)">{{ questionCategory }}</div>
+                <div style="font-size:0.7rem;color:rgba(255,255,255,0.22)">{{ questionNum }} / {{ questionTotal }}</div>
+                <sc-if value="{{ isMultiplayerMode }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-left:auto;font-size:0.62rem;color:rgba(0,191,165,0.6);letter-spacing:0.1em">QR · {{ connectedCount }}/{{ racePlayerCount }} jugadores</div>
+                </sc-if>
+              </div>
+              <div style="font-size:clamp(1.1rem,2.4vw,1.55rem);font-weight:600;color:#e8f4ff;margin-bottom:12px;line-height:1.38;text-wrap:pretty;text-shadow:0 1px 8px rgba(0,100,200,0.3)">{{ preguntaTexto }}</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+                <sc-for list="{{ opciones }}" as="op" hint-placeholder-count="4">
+                  <button onClick="{{ op.handler }}" style="{{ op.bStyle }}" style-hover="{{ op.hStyle }}">
+                    <span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;background:rgba(255,255,255,0.15);border-radius:4px;flex-shrink:0">{{ op.shapeEl }}</span>
+                    <span style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(0.85rem,1.7vw,1rem);font-weight:600;line-height:1.2">{{ op.texto }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showResult }}" hint-placeholder-val="{{ false }}">
+            <div style="padding:14px 20px;display:flex;flex-direction:column;gap:10px">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.22em;color:rgba(0,200,255,0.65);text-align:center;text-shadow:0 0 16px rgba(0,180,255,0.4)">🐟 NADANDO...</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+                <sc-for list="{{ resultados }}" as="r" hint-placeholder-count="5">
+                  <div style="display:flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(0,40,100,0.45);border-radius:20px;border:1px solid rgba(0,150,255,0.2);box-shadow:0 0 10px rgba(0,100,255,0.1)">
+                    <div style="width:7px;height:7px;border-radius:50%;background:{{ r.color }};box-shadow:0 0 6px {{ r.color }};flex-shrink:0"></div>
+                    <div style="font-size:0.88rem;font-weight:700">{{ r.nombre }}</div>
+                    <div style="{{ r.badgeStyle }}">{{ r.advTxt }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Ola separadora -->
+        <div style="flex-shrink:0;height:18px;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(0,5,18,0.99),transparent)">
+          <svg viewBox="0 0 1200 18" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,10 Q150,2 300,10 Q450,18 600,10 Q750,2 900,10 Q1050,18 1200,10 L1200,18 L0,18 Z" fill="rgba(0,140,255,0.14)"/>
+            <path d="M0,13 Q200,5 400,13 Q600,20 800,13 Q1000,5 1200,13 L1200,18 L0,18 Z" fill="rgba(0,100,200,0.09)"/>
+          </svg>
+        </div>
+        <!-- Race track -->
+        <div style="flex:1;overflow:hidden;position:relative;display:flex;flex-direction:column">
+          <!-- Agua + burbujas -->
+          <div style="position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:0;overflow:hidden">
+            <!-- Fondo gradiente submarino -->
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,70,0.55) 0%,rgba(0,15,45,0.75) 60%,rgba(0,5,20,0.9) 100%)"></div>
+            <!-- Caustics - manchas de luz -->
+            <div style="position:absolute;top:5%;left:12%;width:28%;height:38%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,180,255,0.09),transparent 70%);animation:caustic 6.1s ease-in-out infinite"></div>
+            <div style="position:absolute;top:20%;left:45%;width:22%;height:30%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,200,255,0.07),transparent 70%);animation:caustic 8.4s ease-in-out infinite 2.2s"></div>
+            <div style="position:absolute;top:50%;left:62%;width:18%;height:28%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,160,255,0.08),transparent 70%);animation:caustic 5.7s ease-in-out infinite 1.1s"></div>
+            <div style="position:absolute;top:10%;left:78%;width:16%;height:24%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,220,255,0.07),transparent 70%);animation:caustic 7.3s ease-in-out infinite 3.5s"></div>
+            <!-- Rayos de luz verticales -->
+            <div style="position:absolute;top:-30%;left:6%;width:19%;height:80%;background:linear-gradient(180deg,rgba(0,170,255,0.11),transparent);transform:skewX(-11deg);animation:pulse 4.2s ease-in-out infinite"></div>
+            <div style="position:absolute;top:-30%;left:26%;width:12%;height:65%;background:linear-gradient(180deg,rgba(0,200,255,0.08),transparent);transform:skewX(9deg);animation:pulse 5.8s ease-in-out infinite 1.4s"></div>
+            <div style="position:absolute;top:-30%;left:50%;width:16%;height:72%;background:linear-gradient(180deg,rgba(0,150,255,0.09),transparent);transform:skewX(-6deg);animation:pulse 3.9s ease-in-out infinite 0.8s"></div>
+            <div style="position:absolute;top:-30%;left:74%;width:11%;height:55%;background:linear-gradient(180deg,rgba(0,210,255,0.08),transparent);transform:skewX(14deg);animation:pulse 6.4s ease-in-out infinite 2.1s"></div>
+            <!-- Ola animada en el fondo -->
+            <div style="position:absolute;bottom:-8px;left:0;width:200%;height:28px;opacity:0.18;animation:waveLine 7s linear infinite">
+              <svg width="100%" height="28" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,14 Q25,4 50,14 Q75,24 100,14 Q125,4 150,14 Q175,24 200,14 Q225,4 250,14 Q275,24 300,14 Q325,4 350,14 Q375,24 400,14 Q425,4 450,14 Q475,24 500,14 L500,28 L0,28 Z" fill="#00B4FF"/></svg>
+            </div>
+            <canvas id="bubbles-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none"></canvas>
+          </div>
+          <div style="position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;z-index:1">
+            <div style="position:absolute;left:9%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(0,160,255,0.28) 20%,rgba(0,160,255,0.28) 80%,transparent)"></div>
+            <div style="position:absolute;left:30%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(0,140,255,0.14) 20%,rgba(0,140,255,0.14) 80%,transparent)"></div>
+            <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(0,140,255,0.14) 20%,rgba(0,140,255,0.14) 80%,transparent)"></div>
+            <div style="position:absolute;left:70%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(0,140,255,0.14) 20%,rgba(0,140,255,0.14) 80%,transparent)"></div>
+            <div style="position:absolute;right:8%;top:0;bottom:0;width:5px;background:repeating-linear-gradient(180deg,rgba(255,255,255,0.9) 0,rgba(255,255,255,0.9) 8px,rgba(0,100,200,0.5) 8px,rgba(0,100,200,0.5) 16px);opacity:0.7;box-shadow:0 0 10px rgba(255,255,255,0.3)"></div>
+            <div style="position:absolute;right:6.2%;top:5px;font-size:0.62rem;letter-spacing:0.12em;color:rgba(0,220,255,0.8);font-family:'Barlow Condensed',sans-serif;font-weight:700;text-shadow:0 0 8px rgba(0,200,255,0.6)">META</div>
+          </div>
+          <sc-for list="{{ caballos }}" as="caballo" hint-placeholder-count="5">
+            <div style="{{ caballo.laneStyle }}">
+              <div style="position:absolute;left:8px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:6px;z-index:10">
+                <div style="width:7px;height:7px;border-radius:50%;background:{{ caballo.color }};box-shadow:0 0 7px {{ caballo.color }};flex-shrink:0"></div>
+                <div style="font-size:clamp(0.78rem,1.4vw,0.95rem);font-weight:700;white-space:nowrap;text-shadow:0 1px 5px rgba(0,0,0,1)">{{ caballo.nombre }}</div>
+              </div>
+              <div style="position:absolute;left:160px;right:8px;top:0;bottom:0">
+                <div style="{{ caballo.horseWrapStyle }}">
+                  <div style="{{ caballo.advStyle }}">{{ caballo.advText }}</div>
+                  <div style="{{ caballo.galopStyle }}">{{ caballo.fishEl }}</div>
+                </div>
+              </div>
+              <div style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:0.9rem;color:rgba(255,255,255,0.2);z-index:10">{{ caballo.posicion }}/20</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ═══ REVEAL ═══ -->
+    <sc-if value="{{ isReveal }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;z-index:50">
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,#000810,#000);animation:fadeIn 0.35s ease-out both"></div>
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 55% 62% at 50% 52%,transparent 18%,rgba(0,0,0,0.8) 80%);pointer-events:none;z-index:2"></div>
+        <div style="{{ flashStyle }}"></div>
+        <div style="position:absolute;top:0;left:0;right:0;height:11vh;background:#000;z-index:30;animation:lbEnter 0.4s cubic-bezier(0.16,1,0.3,1) both;transform-origin:top center"></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:11vh;background:#000;z-index:30;animation:lbEnter 0.4s cubic-bezier(0.16,1,0.3,1) both;transform-origin:bottom center"></div>
+        <div style="position:absolute;top:11vh;left:0;right:0;bottom:11vh;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:20">
+          <sc-if value="{{ revealIs1 }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(9rem,22vw,16rem);color:#fff;text-shadow:0 0 70px rgba(255,255,255,0.65),0 0 140px rgba(255,255,255,0.3);line-height:1;animation:punchIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both">1</div>
+          </sc-if>
+          <sc-if value="{{ revealIs2 }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(9rem,22vw,16rem);color:#fff;text-shadow:0 0 70px rgba(255,255,255,0.65);line-height:1;animation:punchIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both">2</div>
+          </sc-if>
+          <sc-if value="{{ revealIs3 }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(9rem,22vw,16rem);color:#FFD700;text-shadow:0 0 70px rgba(255,215,0,0.75),0 0 150px rgba(255,215,0,0.4);line-height:1;animation:punchIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both">3</div>
+          </sc-if>
+          <sc-if value="{{ revealShowPrize }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center;animation:stampIn 0.65s cubic-bezier(0.34,1.56,0.64,1) both;padding:0 20px">
+              <div style="display:flex;align-items:center;gap:16px;justify-content:center;margin-bottom:20px">
+                <div style="height:1px;width:80px;background:linear-gradient(90deg,transparent,rgba(255,215,0,0.55))"></div>
+                <svg width="28" height="28" viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><polygon points="11,1 13.5,7.5 20.5,8 15.5,12.5 17.3,19.5 11,15.8 4.7,19.5 6.5,12.5 1.5,8 8.5,7.5" fill="#FFD700"/></svg>
+                <div style="height:1px;width:80px;background:linear-gradient(90deg,rgba(255,215,0,0.55),transparent)"></div>
+              </div>
+              <div style="font-size:clamp(0.88rem,2vw,1.15rem);letter-spacing:0.3em;color:rgba(255,255,255,0.52);text-transform:uppercase;margin-bottom:10px">Felicidades</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);color:#fff;line-height:1;margin-bottom:6px;text-shadow:0 0 35px {{ revealColor }},0 4px 0 rgba(0,0,0,0.8)">{{ revealNombre }}</div>
+              <div style="font-size:clamp(0.7rem,1.3vw,0.88rem);letter-spacing:0.2em;color:rgba(255,255,255,0.38);text-transform:uppercase;margin-bottom:16px;padding:5px 18px;background:rgba(255,255,255,0.05);border-radius:3px;display:inline-block">{{ revealComision }}</div>
+              <div style="font-size:clamp(0.85rem,1.8vw,1.05rem);letter-spacing:0.24em;color:rgba(255,255,255,0.42);text-transform:uppercase;margin-bottom:18px;margin-top:8px">Tu grupo asignado es</div>
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(6rem,15vw,11rem);line-height:1;letter-spacing:0.08em;background:linear-gradient(135deg,#c08000 0%,#FFD700 22%,#fffac4 42%,#FFD700 55%,#dba000 74%,#FFD700 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:brillo 2.8s linear infinite">{{ revealPremio }}</div>
+              <div style="display:flex;align-items:center;gap:16px;justify-content:center;margin-top:20px">
+                <div style="height:1px;width:55px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18))"></div>
+                <div style="font-size:0.68rem;letter-spacing:0.24em;color:rgba(255,255,255,0.24);text-transform:uppercase">Ciclo 2026-2027</div>
+                <div style="height:1px;width:55px;background:linear-gradient(90deg,rgba(255,255,255,0.18),transparent)"></div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:center;margin-top:32px;justify-content:center">
+                <button onClick="{{ onContinuar }}" style="padding:12px 48px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16);border-radius:5px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.18em;color:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s" style-hover="background:rgba(255,255,255,0.12);color:#fff">
+                  CONTINUAR
+                </button>
+                <button onClick="{{ onIrAMenu }}" style="padding:12px 22px;background:transparent;border:1px solid rgba(255,255,255,0.08);border-radius:5px;font-family:'Bebas Neue',sans-serif;font-size:0.85rem;letter-spacing:0.18em;color:rgba(255,255,255,0.22);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px" style-hover="border-color:rgba(255,255,255,0.22);color:rgba(255,255,255,0.5)">
+                  <svg width="10" height="10" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg"><path d="M7,1 L3,5 L7,9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+                  MENU
+                </button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- ═══ CIERRE ═══ -->
+    <sc-if value="{{ isCierre }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 80% 55% at 50% 32%,#0d0820 0%,#060618 72%);display:flex;flex-direction:column;padding:24px 32px 24px">
+        <div style="text-align:center;flex-shrink:0;margin-bottom:20px">
+          <div style="display:flex;justify-content:center;gap:10px;margin-bottom:8px">
+            <svg width="16" height="16" viewBox="0 0 22 22"><polygon points="11,1 13.5,7.5 20.5,8 15.5,12.5 17.3,19.5 11,15.8 4.7,19.5 6.5,12.5 1.5,8 8.5,7.5" fill="#FFD700"/></svg>
+            <svg width="24" height="24" viewBox="0 0 22 22"><polygon points="11,1 13.5,7.5 20.5,8 15.5,12.5 17.3,19.5 11,15.8 4.7,19.5 6.5,12.5 1.5,8 8.5,7.5" fill="#FFD700"/></svg>
+            <svg width="16" height="16" viewBox="0 0 22 22"><polygon points="11,1 13.5,7.5 20.5,8 15.5,12.5 17.3,19.5 11,15.8 4.7,19.5 6.5,12.5 1.5,8 8.5,7.5" fill="#FFD700"/></svg>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5.5vw,4rem);color:#FFD700;letter-spacing:0.06em;line-height:1">Asignaciones Finales</div>
+          <div style="font-size:0.78rem;letter-spacing:0.16em;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-top:4px">Ciclo Escolar 2026 – 2027</div>
+          <div style="height:2px;background:linear-gradient(90deg,transparent,#FFD700 28%,#D4156B 72%,transparent);margin:12px auto 0;width:44%;max-width:360px"></div>
+        </div>
+        <div style="flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;align-content:start;padding-bottom:8px;background:linear-gradient(180deg,rgba(0,5,18,0.0),rgba(0,5,18,0.0))">
+          <sc-for list="{{ allWinners }}" as="w" hint-placeholder-count="14">
+            <div style="{{ w.cardStyle }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                <div style="font-size:0.68rem;color:rgba(255,255,255,0.28);letter-spacing:0.1em">#{{ w.orden }}</div>
+                <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#FFD700;line-height:1">{{ w.grupo }}</div>
+              </div>
+              <div style="font-size:clamp(0.9rem,1.5vw,1.1rem);font-weight:700;color:#fff">{{ w.nombre }}</div>
+              <div style="font-size:0.6rem;color:rgba(255,255,255,0.3);letter-spacing:0.07em;margin-top:3px;line-height:1.35">{{ w.comision }}</div>
+              <div style="height:2px;background:{{ w.color }};margin-top:7px;border-radius:1px;opacity:0.75"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex-shrink:0;display:flex;justify-content:center;margin-top:14px">
+          <button onClick="{{ onReiniciar }}" style="padding:12px 44px;background:rgba(255,215,0,0.07);border:1px solid rgba(255,215,0,0.22);border-radius:5px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.14em;color:#FFD700;cursor:pointer;transition:background 0.2s" style-hover="background:rgba(255,215,0,0.14)">
+            JUGAR DE NUEVO
+          </button>
+        </div>
+      </div>
+    </sc-if>
+
+  </sc-if><!-- /isHostMode -->
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+// ═══════════ DATOS ═══════════
+
+const JUGADORES_DATA = [
+  {id:1, nombre:"Yesenia Juárez",  premio:"1° A",        comision:"Apoyo Secretaria CTE"},
+  {id:2, nombre:"Lucero",          premio:"1° B",        comision:"Secretaria CTE"},
+  {id:3, nombre:"Sara",            premio:"2° A",        comision:"Material Didáctico"},
+  {id:4, nombre:"Luis Laberto",    premio:"2° B",        comision:"Protección Civil y Difusión Escolar"},
+  {id:5, nombre:"Laura",           premio:"3° A",        comision:"Acción Social"},
+  {id:6, nombre:"Yasmín",          premio:"3° B",        comision:"Acción Social"},
+  {id:7, nombre:"Silvia",          premio:"4° A",        comision:"Material Didáctico"},
+  {id:8, nombre:"Javier",          premio:"4° B",        comision:"Comedor"},
+  {id:9, nombre:"Luz",             premio:"5° A",        comision:"Biblioteca"},
+  {id:10,nombre:"Guadalupe",       premio:"5° B",        comision:"Cuadro de Honor, Periódico Mural, Aula de Cómputo"},
+  {id:11,nombre:"Yunuen",          premio:"6° A",        comision:"Higiene, Puntualidad y Asistencia"},
+  {id:12,nombre:"Yesenia Briones", premio:"6° B",        comision:"Huerto Escolar, Medicinal y Túnel"},
+  {id:13,nombre:"Atilano",         premio:"EDUC. FÍS.",  comision:"Apoyo Acción Social"},
+  {id:14,nombre:"Rosy",            premio:"EDUC. ESP.",  comision:"Apoyo Biblioteca"},
+  {id:15,nombre:"Eduardo",         premio:"INTENDENCIA", comision:"Audio"},
+];
+
+const COLORES = [
+  '#E63946','#D4156B','#F0A500','#00BFA5',
+  '#7B2FBE','#FF6B35','#2DC653','#4CC9F0',
+  '#FFD700','#FF85A1','#0F9E94','#A7C957',
+  '#C77DFF','#74B0FF','#F72585',
+];
+
+const PQ = [
+  ["q001","NEM","¿Cuál es el principio pedagógico del Plan 2022?",["Memorización de contenidos","Evaluación sumativa constante","Competencia individual","Integración de saberes mediante campos formativos"],3],
+  ["q002","NEM","¿Cuál NO es campo formativo?",["Lenguajes","Saberes y pensamiento científico","Ética, naturaleza y sociedades","Competencias laborales"],3],
+  ["q003","NEM","¿Cuántos ejes articuladores existen en el Plan 2022?",["5","6","7","8"],2],
+  ["q004","NEM","¿Cuál es un ejemplo de eje articulador?",["Productividad","Matemáticas avanzadas","Tecnología educativa","Interculturalidad crítica"],3],
+  ["q005","NEM","Codiseño curricular implica:",["Repetir contenidos oficiales","Eliminar libros de texto","Adaptar el currículo al contexto escolar","Sustituir evaluación"],2],
+  ["q006","CG","¿Cuál es el océano más grande del mundo?",["Atlántico","Índico","Pacífico","Ártico"],2],
+  ["q007","CG","¿El símbolo Au corresponde a qué metal?",["Plata","Oro","Aluminio","Argón"],1],
+  ["q008","CG","¿Quién formuló la teoría de la relatividad?",["Newton","Galileo","Einstein","Planck"],2],
+  ["q009","CG","¿Cuál es el planeta más grande del sistema solar?",["Saturno","Urano","Júpiter","Neptuno"],2],
+  ["q010","CG","¿En qué artículo se establece el derecho a la educación?",["27","4","3°","123"],2],
+  ["q011","NEM","La evaluación diagnóstica sirve para:",["Calificar","Comparar","Acreditar","Conocer saberes previos"],3],
+  ["q012","CG","¿Cuál es la capital de Australia?",["Sídney","Melbourne","Canberra","Perth"],2],
+  ["q013","CG","¿Cuál es el río más largo del mundo?",["Nilo","Yangtsé","Amazonas","Misisipi"],2],
+  ["q014","CG","¿Quiénes construyeron Teotihuacan?",["Mexicas","Mayas","Toltecas","Civilización desconocida"],3],
+  ["q015","NEM","Inclusión en la NEM significa:",["Separar estudiantes","Homogeneizar","Atención a la diversidad","Excluir diferencias"],2],
+  ["q016","CG","¿Cuál es la moneda de Japón?",["Yuan","Won","Yen","Dólar"],2],
+  ["q017","CG","¿Cuál es el país más poblado del mundo?",["China","EE.UU.","India","Rusia"],2],
+  ["q018","CG","¿Qué es el poder legislativo en México?",["SCJN","Ejecutivo","Congreso de la Unión","INE"],2],
+  ["q019","NEM","La evaluación formativa consiste en:",["Examen final","Ranking","Calificación única","Retroalimentación continua"],3],
+  ["q020","CG","¿Cuál es el gas más abundante en la atmósfera?",["Oxígeno","CO₂","Nitrógeno","Helio"],2],
+  ["q021","CG","¿Cuál es el libro más traducido del mundo?",["Don Quijote","La Biblia","El Principito","Hamlet"],1],
+  ["q022","CG","¿Quién pintó La Noche Estrellada?",["Picasso","Monet","Van Gogh","Dalí"],2],
+  ["q023","NEM","La interculturalidad crítica busca:",["Dominación cultural","Homogeneidad","Respeto a la diversidad","Eliminación cultural"],2],
+  ["q024","CG","¿Cuál es el mamífero terrestre más grande?",["Rinoceronte","Hipopótamo","Elefante africano","Jirafa"],2],
+  ["q025","NEM","La comunidad en la NEM implica:",["Exclusión familiar","Trabajo aislado","Centralización","Participación social educativa"],3],
+  ["q026","NEM","¿Cuál es el programa base del currículo NEM?",["Manual docente","Planeación","Programa sintético","Boleta"],2],
+  ["q027","NEM","La evaluación formativa permite:",["Examen final","Promedio","Ranking","Retroalimentación"],3],
+  ["q028","CG","¿Cuál es el único metal líquido a temperatura ambiente?",["Oro","Plata","Mercurio","Hierro"],2],
+  ["q029","NEM","¿Quién desarrolló la teoría sociocultural del aprendizaje?",["Piaget","Bruner","Vygotsky","Skinner"],2],
+  ["q030","NEM","¿Cuál NO es un eje articulador de la NEM?",["Inclusión","Vida saludable","Competencias laborales","Interculturalidad"],2],
+  ["q031","CG","¿Cuál es la montaña más alta del mundo?",["K2","Kilimanjaro","Everest","Aconcagua"],2],
+  ["q032","CG","El derecho humano a la educación está en:",["Tratado de Tordesillas","Convenio de Viena","Declaración DDHH ONU","Tratado OTAN"],2],
+  ["q033","NEM","El aprendizaje por proyectos favorece:",["Memorización","Examen","Individualismo","Resolución de problemas reales"],3],
+  ["q034","CG","¿Cuál es el país más biodiverso del mundo?",["México","Indonesia","Brasil","India"],2],
+  ["q035","CG","Darwin escribió:",["Leyes de Mendel","Teoría de Pasteur","El origen de las especies","Principios de Newton"],2],
+  ["q036","NEM","El programa analítico sirve para:",["Exámenes","Libros","Calendario","Contextualización educativa"],3],
+  ["q037","CG","UNESCO es la organización de la ONU para:",["Unión educativa global","Consejo mundial","Educación, ciencia y cultura","Educación global"],2],
+  ["q038","CG","¿Cuál es el continente con más países?",["Asia","Europa","África","América"],2],
+  ["q039","CG","¿Quién descubrió la penicilina?",["Koch","Jenner","Fleming","Pasteur"],2],
+  ["q040","NEM","La inclusión educativa busca:",["Exclusión","Selección","Homogeneidad","Igualdad de oportunidades"],3],
+  ["q041","CG","¿Cuál es la capital de Canadá?",["Toronto","Vancouver","Ottawa","Montreal"],2],
+  ["q042","CG","¿Quién interpreta la Constitución en México?",["Congreso","Ejecutivo","SCJN","SEP"],2],
+  ["q043","CG","¿Cuál es el principal gas de efecto invernadero?",["Oxígeno","Helio","CO₂","Nitrógeno"],2],
+  ["q044","NEM","La evaluación diagnóstica sirve para:",["Calificación","Examen final","Ranking","Conocer saberes previos"],3],
+  ["q045","CG","¿Quién pintó la Capilla Sixtina?",["Leonardo da Vinci","Rafael","Miguel Ángel","Donatello"],2],
+  ["q046","CG","¿Cuál es el país más grande de América Latina?",["México","Argentina","Brasil","Perú"],2],
+  ["q047","NEM","El enfoque humanista de la NEM busca:",["Competencia","Memorización","Técnica","Desarrollo integral humano"],3],
+  ["q048","CG","¿Cuál es el número primo más pequeño?",["1","2","3","5"],1],
+  ["q049","CG","¿Qué órgano produce la insulina?",["Hígado","Riñón","Páncreas","Estómago"],2],
+  ["q050","NEM","La vinculación comunitaria en la NEM implica:",["Aislamiento","Escuela cerrada","Sin contexto","Proyectos comunitarios"],3],
+  ["q051","NEM","El principio rector de la NEM es:",["Competencia","Memorización","Ranking","Inclusión y equidad"],3],
+  ["q052","NEM","El constructivismo se basa en:",["Conductismo","Positivismo","Construcción del conocimiento","Tradicionalismo"],2],
+  ["q053","CG","¿Cuál es el estado más grande de México?",["Sonora","Coahuila","Chihuahua","Durango"],2],
+  ["q054","NEM","Los ejes articuladores sirven para:",["Exámenes","Libros","Control","Integración curricular"],3],
+  ["q055","CG","Las leyes del movimiento fueron formuladas por:",["Galileo","Kepler","Newton","Einstein"],2],
+  ["q056","CG","¿Cuál es el océano más pequeño del mundo?",["Índico","Atlántico","Ártico","Pacífico"],2],
+  ["q057","NEM","La retroalimentación en educación sirve para:",["Castigo","Examen","Ranking","Mejora del aprendizaje"],3],
+  ["q058","CG","¿Cuál es la capital de Turquía?",["Estambul","Izmir","Ankara","Bursa"],2],
+  ["q059","CG","¿Quién fue el maestro de Alejandro Magno?",["Sócrates","Platón","Aristóteles","Pitágoras"],2],
+  ["q060","CG","¿Qué tipo de energía producen los paneles solares?",["Eólica","Nuclear","Solar","Geotérmica"],2],
+  ["q061","NEM","La escuela comunitaria en la NEM representa:",["Aislamiento","Control","Centralización","Vínculo con el contexto social"],3],
+  ["q062","CG","¿Cuál es el país más pequeño del mundo?",["Mónaco","San Marino","Vaticano","Malta"],2],
+  ["q063","CG","¿Cuál es el hueso más largo del cuerpo humano?",["Tibia","Húmero","Fémur","Radio"],2],
+  ["q064","CG","¿Quién inició el movimiento de Independencia de México?",["Morelos","Allende","Hidalgo","Guerrero"],2],
+  ["q065","NEM","¿Cuál es un instrumento de evaluación válido?",["Acta","Boleta","Lista","Rúbrica"],3],
+  ["q066","CG","¿Cuál es el planeta rojo?",["Venus","Júpiter","Marte","Saturno"],2],
+  ["q067","CG","¿El Artículo 3° de la Constitución habla sobre?",["Trabajo","Salud","Educación","Vivienda"],2],
+  ["q068","CG","¿Quién escribió Cien años de soledad?",["Vargas Llosa","Neruda","García Márquez","Octavio Paz"],2],
+  ["q069","NEM","La evaluación formativa es:",["Final","Ranking","Examen","Proceso continuo"],3],
+  ["q070","CG","¿Qué país tiene más husos horarios?",["EE.UU.","Rusia","Francia","China"],2],
+  ["q071","CG","¿Qué órgano bombea la sangre?",["Hígado","Pulmón","Corazón","Riñón"],2],
+  ["q072","NEM","Inclusión en educación implica:",["Excluir","Separar","Uniformar","Ajustes razonables"],3],
+  ["q073","CG","¿En qué país están las Pirámides de Guiza?",["Grecia","Irak","Egipto","Irán"],2],
+  ["q074","NEM","Los proyectos en la NEM buscan:",["Memoria","Trabajo individual","Conocimiento fragmentado","Integración de saberes"],3],
+  ["q075","CG","¿Cuánto es 12² − 8²?",["64","72","80","90"],2],
+  ["q076","NEM","La autonomía docente implica:",["Trabajar sin currículo","Trabajar sin planeación","Ignorar el contexto","Decisión pedagógica fundamentada"],3],
+  ["q077","CG","¿Quién propuso el heliocentrismo?",["Galileo","Kepler","Copérnico","Newton"],2],
+  ["q078","CG","¿Cuál es el país con más hispanohablantes?",["España","Colombia","México","Argentina"],2],
+  ["q079","NEM","Los saberes científicos requieren:",["Memoria","Copia","Repetición","Pensamiento crítico"],3],
+  ["q080","CG","¿Cuál es el desierto más grande del mundo?",["Gobi","Kalahari","Sahara","Atacama"],2],
+  ["q081","NEM","El aprendizaje colaborativo se basa en:",["Trabajo individual","Competencia","Mecánica","Trabajo conjunto"],3],
+  ["q082","CG","¿Cuál es el órgano más grande del cuerpo humano?",["Hígado","Cerebro","Piel","Pulmón"],2],
+  ["q083","CG","¿Quién escribió Don Quijote de la Mancha?",["Lope de Vega","Quevedo","Cervantes","Calderón"],2],
+  ["q084","CG","¿Qué país tiene más islas?",["Japón","Indonesia","Suecia","Filipinas"],2],
+  ["q085","NEM","La interculturalidad crítica busca:",["Dominación","Exclusión","Asimilación","Igualdad cultural"],3],
+  ["q086","CG","¿Cuál es la velocidad de la luz?",["150 mil km/s","200 mil km/s","300 mil km/s","500 mil km/s"],2],
+  ["q087","CG","¿Qué porcentaje del agua de la Tierra está congelada?",["40%","50%","69%","80%"],2],
+  ["q088","NEM","Los proyectos en la NEM buscan:",["Memorización","Examen","Aislamiento","Resolución contextual"],3],
+  ["q089","CG","¿Cuál es la capital administrativa de Sudáfrica?",["Ciudad del Cabo","Johannesburgo","Pretoria","Durban"],2],
+  ["q090","CG","¿En qué año se promulgó la primera Constitución Federal de México?",["1857","Apatzingán","1824","Cádiz"],2],
+  ["q091","CG","La evaporación es:",["Congelación","Fusión","Cambio de líquido a vapor","Sublimación"],2],
+  ["q092","NEM","La excelencia educativa en la NEM implica:",["Competencia","Ranking","Control","Mejora continua"],3],
+  ["q093","CG","¿Quién desarrolló la teoría de las inteligencias múltiples?",["Piaget","Bruner","Gardner","Vygotsky"],2],
+  ["q094","CG","¿Cuál es el país más grande de América?",["EE.UU.","Brasil","Canadá","México"],2],
+  ["q095","NEM","¿Qué es una escala estimativa?",["Lista de cotejo","Boleta","Examen","Evaluación con criterios graduados"],3],
+  ["q096","CG","¿Cuál es el metal más abundante en la corteza terrestre?",["Hierro","Cobre","Aluminio","Oro"],2],
+  ["q097","NEM","¿Cuál NO es principio de la NEM?",["Inclusión","Equidad","Comunidad","Competencia individual"],3],
+  ["q098","CG","¿Quién llegó a América en 1492?",["Magallanes","Vespucio","Colón","Cortés"],2],
+  ["q099","NEM","El programa analítico sirve para:",["Exámenes","Libros","Control","Contextualización curricular"],3],
+  ["q100","NEM","La Nueva Escuela Mexicana busca:",["Memorización","Competencia individual","Evaluación rígida","Formación integral humanista"],3],
+];
+const PREGUNTAS = PQ.map(([id,cat,p,o,c]) => ({id,cat,p,o,c}));
+
+// ═══════════ COMPONENTE ═══════════
+
+class Component extends DCLogic {
+  _timer = null;
+  _aiTimers = [];
+  _revealTimers = [];
+  _confettiRAF = null;
+  _confettiParticles = [];
+  _confettiOn = false;
+  _audioCtx = null;
+  _qStart = 0;
+  _endingQ = false;
+  _lastTickSec = -1;
+  _tickToggle = false;
+  _bubblesOn = false;
+  _bubblesRAF = null;
+  // PeerJS
+  _peer = null;
+  _playerConns = {};   // host: { playerId: conn }
+  _hostConn = null;    // player: conn to host
+
+  state = {
+    // host game
+    pantalla: 'portada',
+    bolsa: [],
+    ganadores: [],
+    raceNum: 0,
+    racePlayers: [],
+    questionPool: [],
+    questionIdx: -1,
+    currentQ: null,
+    answers: {},
+    fase: 'espera',
+    timerPct: 100,
+    timerSecs: 10,
+    clickedOp: null,
+    revealGanadorId: null,
+    revealCountdown: 0,
+    revealShowPrize: false,
+    revealFlash: false,
+    // multiplayer host
+    isMultiplayerMode: false,
+    roomCode: '',
+    connectedNums: [],
+    // player mode
+    isPlayerMode: false,
+    playerNum: -1,
+    playerName: '',
+    playerColor: '',
+    playerRoomCode: '',
+    playerGameState: 'connecting',
+    playerQ: null,
+    playerQStart: 0,
+    playerAnswered: false,
+    playerSelectedOpcion: null,
+    playerResult: null,
+    playerPosition: 0,
+    playerPremio: '',
+  };
+
+  componentDidMount() {
+    try { this._audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+    const c = document.getElementById('confetti-canvas');
+    if (c) { c.width = window.innerWidth; c.height = window.innerHeight; }
+    // Check for player mode via URL hash
+    const hash = window.location.hash;
+    if (hash.startsWith('#join/')) {
+      const parts = hash.slice(1).split('/');
+      const roomCode = parts[1];
+      const playerNum = parseInt(parts[2]);
+      this._loadPeerJS(() => this._initAsPlayer(roomCode, playerNum));
+    }
+  }
+
+  componentWillUnmount() { this._clearAll(); this._destroyPeer(); }
+
+  // ── PEERJS LOAD ──────────────────────────────
+  _loadPeerJS(cb) {
+    if (window.Peer) { cb(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+    s.onload = cb;
+    s.onerror = () => this.setState({ playerGameState: 'error' });
+    document.head.appendChild(s);
+  }
+
+  _destroyPeer() {
+    if (this._peer) { try { this._peer.destroy(); } catch(e){} this._peer = null; }
+    this._playerConns = {};
+    this._hostConn = null;
+  }
+
+  // ── PLAYER MODE ──────────────────────────────
+  _initAsPlayer(roomCode, playerNum) {
+    const j = JUGADORES_DATA.find(x => x.id === playerNum);
+    this.setState({
+      isPlayerMode: true,
+      playerNum,
+      playerName: j ? j.nombre : 'Jugador ' + playerNum,
+      playerColor: COLORES[playerNum - 1] || '#fff',
+      playerRoomCode: roomCode,
+      playerGameState: 'connecting',
+      playerPremio: j ? j.premio : '—',
+    });
+    this._peer = new Peer(null, { host:'0.peerjs.com', port:443, secure:true,
+      config:{ iceServers:[{ urls:'stun:stun.l.google.com:19302' }] } });
+    this._peer.on('error', () => this.setState({ playerGameState:'error' }));
+    this._peer.on('open', () => {
+      this._hostConn = this._peer.connect('gds-' + roomCode, {
+        metadata:{ playerNum }, reliable:true
+      });
+      this._hostConn.on('open', () => this.setState({ playerGameState:'waiting' }));
+      this._hostConn.on('error', () => this.setState({ playerGameState:'error' }));
+      this._hostConn.on('data', data => this._onHostData(data));
+    });
+  }
+
+  _onHostData(data) {
+    if (data.type === 'question') {
+      this.setState({
+        playerQ: data.q,
+        playerQStart: data.startTime,
+        playerAnswered: false,
+        playerSelectedOpcion: null,
+        playerResult: null,
+        playerGameState: 'question',
+        timerPct: 100,
+        timerSecs: 10,
+      });
+      this._startPlayerTimer(data.startTime, data.duration || 10000);
+    } else if (data.type === 'result') {
+      const myResult = (data.results || {})[this.state.playerNum];
+      this.setState({
+        playerResult: myResult || { correcto:false, avance:0 },
+        playerPosition: (data.positions || {})[this.state.playerNum] || this.state.playerPosition,
+        playerGameState: 'result',
+      });
+      this._clearTimer();
+    } else if (data.type === 'nextstage') {
+      this.setState({ playerGameState:'waiting', playerResult:null });
+    } else if (data.type === 'reveal') {
+      this.setState({
+        playerGameState: data.ganadorId === this.state.playerNum ? 'won' : 'continue',
+      });
+    } else if (data.type === 'gameend') {
+      this.setState({ playerGameState:'finished' });
+    }
+  }
+
+  _startPlayerTimer(startTime, duration) {
+    this._clearTimer();
+    const tick = () => {
+      const rem = Math.max(0, duration - (Date.now() - startTime));
+      this.setState({ timerPct:(rem/duration)*100, timerSecs:Math.ceil(rem/1000) });
+      if (rem > 0) this._timer = setTimeout(tick, 80);
+    };
+    tick();
+  }
+
+  playerAnswer(opcion) {
+    if (this.state.playerAnswered || !this.state.playerQ) return;
+    const elapsed = Date.now() - this.state.playerQStart;
+    this.setState({ playerAnswered:true, playerSelectedOpcion:opcion });
+    if (this._hostConn && this._hostConn.open) {
+      this._hostConn.send({ type:'answer', opcion, elapsed, playerNum:this.state.playerNum });
+    }
+  }
+
+  // ── HOST MULTIPLAYER ─────────────────────────
+  iniciarQR() {
+    if (this.state.isMultiplayerMode) { this._genPartidaWithBolsa(this.state.bolsa); return; }
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const roomCode = Array.from({length:6}, () => chars[Math.floor(Math.random()*chars.length)]).join('');
+    const bolsa = JUGADORES_DATA.map(j => j.id);
+    this.setState({ bolsa, ganadores:[], raceNum:0, isMultiplayerMode:true, roomCode, connectedNums:[] });
+    this._loadPeerJS(() => {
+      this._peer = new Peer('gds-' + roomCode, { host:'0.peerjs.com', port:443, secure:true,
+        config:{ iceServers:[{ urls:'stun:stun.l.google.com:19302' }] } });
+      this._peer.on('error', err => console.warn('Host PeerJS error:', err));
+      this._peer.on('connection', conn => {
+        const { playerNum } = conn.metadata || {};
+        this._playerConns[playerNum] = conn;
+        conn.on('open', () => {
+          this.setState(prev => ({ connectedNums:[...prev.connectedNums.filter(n=>n!==playerNum), playerNum] }));
+          // Send current state
+          const { fase, currentQ, pantalla } = this.state;
+          if (pantalla === 'carrera' && fase === 'pregunta' && currentQ) {
+            conn.send({ type:'question', q:currentQ, startTime:this._qStart, duration:5000 });
+          } else { conn.send({ type:'nextstage' }); }
+        });
+        conn.on('data', data => {
+          if (data.type === 'answer') {
+            this._registerAnswer(data.playerNum, data.opcion, data.elapsed);
+            // Check if all race players answered
+            const updated = { ...this.state.answers, [data.playerNum]: { correcto: data.opcion === (this.state.currentQ || {}).c, avance:0 } };
+            const raceIds = this.state.racePlayers.map(p => p.id);
+            const allIn = raceIds.every(id => updated[id] !== undefined || this.state.answers[id] !== undefined);
+            if (allIn && !this._endingQ) { this._endingQ = true; this._clearTimer(); setTimeout(() => this._endQ(), 700); }
+          }
+        });
+        conn.on('close', () => {
+          delete this._playerConns[playerNum];
+          this.setState(prev => ({ connectedNums:prev.connectedNums.filter(n=>n!==playerNum) }));
+        });
+      });
+      setTimeout(() => this._genPartidaWithBolsa(bolsa), 400);
+    });
+  }
+
+  _broadcastToRacePlayers(data) {
+    const raceIds = this.state.racePlayers.map(p => p.id);
+    raceIds.forEach(id => {
+      const conn = this._playerConns[id];
+      if (conn && conn.open) { try { conn.send(data); } catch(e){} }
+    });
+  }
+
+  _broadcastToAll(data) {
+    Object.values(this._playerConns).forEach(conn => {
+      if (conn && conn.open) { try { conn.send(data); } catch(e){} }
+    });
+  }
+
+  // ── GAME FLOW (host) ─────────────────────────
+  iniciar() {
+    if (this._audioCtx && this._audioCtx.state === 'suspended') this._audioCtx.resume();
+    this._clearAll();
+    const bolsa = JUGADORES_DATA.map(j => j.id);
+    this.setState({ bolsa, ganadores:[], raceNum:0, isMultiplayerMode:false, roomCode:'', connectedNums:[] });
+    setTimeout(() => this._genPartidaWithBolsa(bolsa), 0);
+  }
+
+  _genPartidaWithBolsa(bolsa) {
+    if (bolsa.length === 0) {
+      this.setState({ pantalla:'cierre' });
+      setTimeout(() => this._startConfetti(), 400);
+      if (this.state.isMultiplayerMode) this._broadcastToAll({ type:'gameend' });
+      return;
+    }
+    if (bolsa.length === 1) {
+      const id = bolsa[0];
+      const j = JUGADORES_DATA.find(x => x.id === id);
+      const rp = [{ id, nombre:j.nombre, posicion:0, lastAdvance:0, showAdvance:false, color:COLORES[id-1]||'#fff' }];
+      this.setState(prev => ({ raceNum:prev.raceNum+1, racePlayers:rp, pantalla:'sala', fase:'espera', answers:{}, questionIdx:-1, currentQ:null, bolsa }));
+      if (this.state.isMultiplayerMode) this._broadcastToAll({ type:'nextstage' });
+      setTimeout(() => this._doReveal(id), 2200);
+      return;
+    }
+    const shuffled = [...bolsa].sort(() => Math.random() - 0.5);
+    const size = Math.min(5, shuffled.length);
+    const ids = shuffled.slice(0, size);
+    const racePlayers = ids.map(id => {
+      const j = JUGADORES_DATA.find(x => x.id === id);
+      return { id, nombre:j.nombre, posicion:0, lastAdvance:0, showAdvance:false, color:COLORES[id-1]||'#fff' };
+    });
+    this.setState(prev => ({ raceNum:prev.raceNum+1, racePlayers, pantalla:'sala', fase:'espera', answers:{}, questionIdx:-1, currentQ:null, bolsa }));
+    if (this.state.isMultiplayerMode) this._broadcastToAll({ type:'nextstage' });
+  }
+
+  iniciarCarrera() {
+    this._playRaceStart();
+    const pool = [...PREGUNTAS].sort(() => Math.random() - 0.5).slice(0, 20);
+    this.setState({ questionPool:pool, questionIdx:-1, pantalla:'carrera', fase:'espera' });
+    setTimeout(() => this._nextQ(), 900);
+    this._startBubbles();
+  }
+
+  _nextQ() {
+    const { questionPool, questionIdx, isMultiplayerMode } = this.state;
+    const next = questionIdx + 1;
+    if (next >= questionPool.length) { this._endRaceNoWinner(); return; }
+    const q = questionPool[next];
+    this._endingQ = false;
+    this._qStart = Date.now();
+    this._playQuestionStart();
+    this.setState({ questionIdx:next, currentQ:q, fase:'pregunta', answers:{}, timerPct:100, timerSecs:10, clickedOp:null });
+    this._startTimer();
+    if (isMultiplayerMode) {
+      this._broadcastToRacePlayers({ type:'question', q, startTime:this._qStart, duration:10000 });
+    } else {
+      this._scheduleAI();
+    }
+  }
+
+  _startTimer() {
+    this._clearTimer();
+    this._lastTickSec = -1;
+    const t0 = Date.now(), dur = 10000;
+    this._timer = setInterval(() => {
+      const rem = Math.max(0, dur - (Date.now() - t0));
+      const secsLeft = Math.ceil(rem / 1000);
+      this.setState({ timerPct:(rem/dur)*100, timerSecs:secsLeft });
+      if (secsLeft !== this._lastTickSec && rem > 0) {
+        this._lastTickSec = secsLeft;
+        if (secsLeft <= 3) this._playUrgentTick();
+        else this._playTick();
+      }
+      if (rem <= 0) { this._clearTimer(); this.setState({ timerPct:0, timerSecs:0 }); this._playTimeUp(); if (!this._endingQ) { this._endingQ = true; setTimeout(() => this._endQ(), 2000); } }
+    }, 80);
+  }
+
+  _clearTimer() {
+    if (this._timer) { clearInterval(this._timer); clearTimeout(this._timer); this._timer = null; }
+  }
+
+  _scheduleAI() {
+    this._aiTimers.forEach(t => clearTimeout(t)); this._aiTimers = [];
+    const { racePlayers, currentQ } = this.state;
+    if (!currentQ) return;
+    racePlayers.forEach(p => {
+      const speed = 0.15 + Math.random() * 0.78;
+      const delay = 600 + speed * 8200;
+      const correct = Math.random() < 0.70;
+      const t = setTimeout(() => {
+        if (this.state.fase !== 'pregunta') return;
+        if (this.state.answers[p.id] !== undefined) return;
+        const opcion = correct ? currentQ.c : [0,1,2,3].filter(i => i !== currentQ.c)[Math.floor(Math.random()*3)];
+        const elapsed = Date.now() - this._qStart;
+        this._registerAnswer(p.id, opcion, elapsed);
+        const allIn = this.state.racePlayers.every(rp => ({...this.state.answers, [p.id]:1})[rp.id] !== undefined);
+        if (allIn) { this._clearTimer(); setTimeout(() => this._endQ(), 700); }
+      }, delay);
+      this._aiTimers.push(t);
+    });
+  }
+
+  _registerAnswer(pid, opcion, elapsed) {
+    this.setState(prev => {
+      if (!prev.currentQ || prev.answers[pid] !== undefined) return null;
+      const correcto = opcion === prev.currentQ.c;
+      const avance = correcto ? (elapsed < 2500 ? 3 : elapsed < 5000 ? 2 : 1) : 0;
+      return { answers:{ ...prev.answers, [pid]:{ correcto, avance } } };
+    });
+  }
+
+  clickOpcion(i) {
+    this.setState({ clickedOp:i });
+    setTimeout(() => this.setState({ clickedOp:null }), 350);
+  }
+
+  skipQ() {
+    if (this._endingQ) return;
+    this._endingQ = true;
+    this._clearTimer();
+    this._aiTimers.forEach(t => clearTimeout(t)); this._aiTimers = [];
+    this._endQ();
+  }
+
+  _endQ() {
+    const { racePlayers, answers, isMultiplayerMode } = this.state;
+    const anyCorrect = Object.values(answers).some(a => a && a.correcto);
+    if (anyCorrect) { this._playCorrectChime(); setTimeout(() => this._playSwoosh(), 320); }
+    else this._playWrongBuzz();
+    const updated = racePlayers.map(p => {
+      const ans = answers[p.id] || { correcto:false, avance:0 };
+      return { ...p, posicion:Math.min(20, p.posicion + ans.avance), lastAdvance:ans.avance, showAdvance:ans.avance > 0 };
+    });
+    this.setState({ racePlayers:updated, fase:'resultado' });
+    if (isMultiplayerMode) {
+      const positions = {}, results = {};
+      updated.forEach(p => { positions[p.id] = p.posicion; results[p.id] = answers[p.id] || { correcto:false, avance:0 }; });
+      this._broadcastToRacePlayers({ type:'result', positions, results });
+    }
+    setTimeout(() => {
+      this.setState(prev => ({ racePlayers:prev.racePlayers.map(p => ({...p, showAdvance:false})) }));
+    }, 1500);
+    const winner = updated.find(p => p.posicion >= 20);
+    if (winner) {
+      setTimeout(() => this._doReveal(winner.id), 3500);
+    } else {
+      setTimeout(() => this._nextQ(), 3500);
+    }
+  }
+
+  _endRaceNoWinner() {
+    const { racePlayers } = this.state;
+    if (!racePlayers.length) return;
+    const leader = racePlayers.reduce((a, b) => a.posicion > b.posicion ? a : b);
+    this._doReveal(leader.id);
+  }
+
+  _doReveal(ganadorId) {
+    this._clearTimer();
+    this._aiTimers.forEach(t => clearTimeout(t));
+    this._revealTimers.forEach(t => clearTimeout(t)); this._revealTimers = [];
+    this.setState({ pantalla:'reveal', revealGanadorId:ganadorId, revealCountdown:0, revealShowPrize:false, revealFlash:false });
+    if (this.state.isMultiplayerMode) {
+      this._broadcastToAll({ type:'reveal', ganadorId });
+    }
+    this._playDrumroll();
+    const s = (fn, t) => this._revealTimers.push(setTimeout(fn, t));
+    s(() => { this.setState({ revealCountdown:1 }); this._playDrumHit(0.42); }, 900);
+    s(() => { this.setState({ revealCountdown:2 }); this._playDrumHit(0.58); }, 2100);
+    s(() => { this.setState({ revealCountdown:3 }); this._playDrumHit(0.75); }, 3300);
+    s(() => { this.setState({ revealFlash:true }); }, 4150);
+    s(() => { this.setState({ revealShowPrize:true, revealCountdown:0, revealFlash:false }); this._playFanfare(); this._startConfetti(); }, 4250);
+  }
+
+  continuar() {
+    const { revealGanadorId, ganadores, bolsa, isMultiplayerMode } = this.state;
+    if (!revealGanadorId) return;
+    this._stopConfetti();
+    this._revealTimers.forEach(t => clearTimeout(t));
+    const j = JUGADORES_DATA.find(x => x.id === revealGanadorId);
+    const newGanadores = [...ganadores, { id:revealGanadorId, nombre:j.nombre, grupo:j.premio, comision:j.comision||'', orden:ganadores.length+1, color:COLORES[revealGanadorId-1]||'#fff' }];
+    const newBolsa = bolsa.filter(id => id !== revealGanadorId);
+    this.setState({ ganadores:newGanadores, bolsa:newBolsa });
+    setTimeout(() => this._genPartidaWithBolsa(newBolsa), 400);
+  }
+
+  irAMenu() {
+    this._clearAll();
+    this._destroyPeer();
+    this.setState({
+      pantalla:'portada', bolsa:[], ganadores:[], raceNum:0, racePlayers:[],
+      currentQ:null, fase:'espera', revealGanadorId:null, revealCountdown:0,
+      revealShowPrize:false, revealFlash:false,
+      isMultiplayerMode:false, roomCode:'', connectedNums:[],
+    });
+  }
+
+  reiniciar() {
+    this._clearAll();
+    this._destroyPeer();
+    this.setState({
+      pantalla:'portada', bolsa:[], ganadores:[], raceNum:0, racePlayers:[], currentQ:null,
+      fase:'espera', revealGanadorId:null, revealCountdown:0, revealShowPrize:false,
+      isMultiplayerMode:false, roomCode:'', connectedNums:[],
+    });
+  }
+
+  // ── AUDIO ────────────────────────────────────
+  _playDrumHit(vol=0.5) {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx, n = Math.floor(ctx.sampleRate*0.1);
+      const buf = ctx.createBuffer(1,n,ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const g = ctx.createGain(); g.gain.value = vol;
+      src.connect(g); g.connect(ctx.destination); src.start();
+    } catch(e){}
+  }
+
+  _playDrumroll() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      for (let i=0;i<30;i++) {
+        const t = ctx.currentTime+(i/30)*4.6;
+        const n = Math.floor(ctx.sampleRate*0.055);
+        const buf = ctx.createBuffer(1,n,ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let j=0;j<n;j++) d[j]=(Math.random()*2-1)*Math.pow(1-j/n,5);
+        const src = ctx.createBufferSource(); src.buffer = buf;
+        const g = ctx.createGain(); g.gain.value = 0.05+(i/30)*0.35;
+        src.connect(g); g.connect(ctx.destination); src.start(t);
+      }
+    } catch(e){}
+  }
+
+  _playFanfare() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      [[523,0],[659,0.14],[784,0.28],[1047,0.48],[1047,0.68],[784,0.88],[1047,1.1]].forEach(([f,t]) => {
+        const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, ctx.currentTime+t);
+        g.gain.linearRampToValueAtTime(0.15, ctx.currentTime+t+0.05);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+t+0.5);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+0.55);
+      });
+    } catch(e){}
+  }
+
+  _playTick() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      // Alternating tick-tock (high-low)
+      this._tickToggle = !this._tickToggle;
+      const freq = this._tickToggle ? 900 : 720;
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.08, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime); o.stop(ctx.currentTime + 0.08);
+    } catch(e){}
+  }
+
+  _playSwoosh() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.3, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/d.length, 1.5);
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 0.8;
+      const g = ctx.createGain(); g.gain.value = 0.18;
+      src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
+    } catch(e){}
+  }
+
+  _playRaceStart() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      // Rising fanfare: 3 quick beeps then GO!
+      [[349,0,0.09],[440,0.12,0.09],[523,0.24,0.09],[698,0.4,0.55]].forEach(([f,t,dur]) => {
+        const o = ctx.createOscillator(); o.type = t < 0.4 ? 'square' : 'sawtooth'; o.frequency.value = f;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.16, ctx.currentTime+t);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+t+dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+dur+0.05);
+      });
+    } catch(e){}
+  }
+
+  _playUrgentTick() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = 1200;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.15, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime); o.stop(ctx.currentTime + 0.09);
+    } catch(e){}
+  }
+
+  _playTimeUp() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      const now = ctx.currentTime;
+
+      // 1. Golpe grave profundo (BOOM)
+      const bass = ctx.createOscillator();
+      const bassG = ctx.createGain();
+      bass.type = 'sine';
+      bass.frequency.setValueAtTime(90, now);
+      bass.frequency.exponentialRampToValueAtTime(28, now + 0.85);
+      bassG.gain.setValueAtTime(0.6, now);
+      bassG.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+      bass.connect(bassG); bassG.connect(ctx.destination);
+      bass.start(now); bass.stop(now + 1.0);
+
+      // 2. Barrido dramático descendente
+      const sweep = ctx.createOscillator();
+      const sweepG = ctx.createGain();
+      sweep.type = 'sawtooth';
+      sweep.frequency.setValueAtTime(920, now + 0.04);
+      sweep.frequency.exponentialRampToValueAtTime(105, now + 0.72);
+      sweepG.gain.setValueAtTime(0, now);
+      sweepG.gain.linearRampToValueAtTime(0.2, now + 0.09);
+      sweepG.gain.exponentialRampToValueAtTime(0.001, now + 0.78);
+      sweep.connect(sweepG); sweepG.connect(ctx.destination);
+      sweep.start(now + 0.04); sweep.stop(now + 0.82);
+
+      // 3. Tres blips de advertencia con eco
+      [[0.08,640,0.14],[0.24,500,0.11],[0.42,380,0.09]].forEach(([t,f,v]) => {
+        const o = ctx.createOscillator(); const g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(v, now+t);
+        g.gain.exponentialRampToValueAtTime(0.001, now+t+0.2);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now+t); o.stop(now+t+0.24);
+      });
+
+      // 4. Campana grave final resonante
+      const bell = ctx.createOscillator();
+      const bellG = ctx.createGain();
+      bell.type = 'sine';
+      bell.frequency.setValueAtTime(233, now + 0.52);
+      bell.frequency.exponentialRampToValueAtTime(116, now + 1.6);
+      bellG.gain.setValueAtTime(0.32, now + 0.52);
+      bellG.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
+      bell.connect(bellG); bellG.connect(ctx.destination);
+      bell.start(now + 0.52); bell.stop(now + 1.85);
+
+      // 5. Shimmer agudo (brillo final)
+      [[now+0.55,1480,0.07],[now+0.62,1760,0.05],[now+0.7,2093,0.04]].forEach(([t,f,v]) => {
+        const o = ctx.createOscillator(); const g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(v, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t+0.35);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(t); o.stop(t+0.4);
+      });
+    } catch(e){}
+  }
+
+  _playCorrectChime() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      [[523,0],[659,0.09],[784,0.2],[1047,0.34]].forEach(([f,t]) => {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.13, ctx.currentTime+t);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+t+0.45);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+0.48);
+      });
+    } catch(e){}
+  }
+
+  _playWrongBuzz() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      const o = ctx.createOscillator(); o.type = 'sawtooth';
+      o.frequency.setValueAtTime(310, ctx.currentTime);
+      o.frequency.linearRampToValueAtTime(95, ctx.currentTime + 0.5);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.18, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime); o.stop(ctx.currentTime + 0.58);
+    } catch(e){}
+  }
+
+  _playQuestionStart() {
+    if (!this._audioCtx) return;
+    try {
+      const ctx = this._audioCtx;
+      [[440,0],[554,0.1],[659,0.22]].forEach(([f,t]) => {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.1, ctx.currentTime+t);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+t+0.22);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+0.24);
+      });
+    } catch(e){}
+  }
+
+  // ── CONFETTI ─────────────────────────────────
+  _startConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    if (!canvas) return;
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const cols = ['#D4156B','#FFD700','#00BFA5','#7B2FBE','#FF6B35','#2DC653','#4CC9F0','#fff','#FF85A1'];
+    this._confettiParticles = Array.from({length:230}, () => ({
+      x:Math.random()*canvas.width, y:-30-Math.random()*350,
+      vx:(Math.random()-0.5)*7, vy:3.5+Math.random()*5.5,
+      w:7+Math.random()*10, h:4+Math.random()*5,
+      color:cols[Math.floor(Math.random()*cols.length)],
+      r:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.22, ay:0.07,
+    }));
+    this._confettiOn = true;
+    const ctx2 = canvas.getContext('2d');
+    const draw = () => {
+      if (!this._confettiOn) return;
+      ctx2.clearRect(0,0,canvas.width,canvas.height);
+      this._confettiParticles.forEach(p => {
+        p.x+=p.vx; p.y+=p.vy; p.vy+=p.ay; p.vx*=0.995; p.r+=p.vr;
+        if (p.y>canvas.height+20) { p.y=-20; p.x=Math.random()*canvas.width; p.vy=3.5+Math.random()*5; }
+        ctx2.save();
+        ctx2.globalAlpha=Math.min(1,(canvas.height-p.y)/250+0.4);
+        ctx2.translate(p.x,p.y); ctx2.rotate(p.r);
+        ctx2.fillStyle=p.color; ctx2.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        ctx2.restore();
+      });
+      this._confettiRAF = requestAnimationFrame(draw);
+    };
+    draw();
+  }
+
+  _startBubbles() {
+    this._stopBubbles();
+    setTimeout(() => {
+      const canvas = document.getElementById('bubbles-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 800;
+      canvas.height = rect.height || 400;
+      const ctx = canvas.getContext('2d');
+      const bubbles = Array.from({length:40}, () => ({
+        x: Math.random() * canvas.width,
+        y: canvas.height + Math.random() * canvas.height,
+        r: 1.5 + Math.random() * 6,
+        speed: 0.35 + Math.random() * 1.1,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: 0.018 + Math.random() * 0.035,
+        opacity: 0.12 + Math.random() * 0.28,
+      }));
+      this._bubblesOn = true;
+      const draw = () => {
+        if (!this._bubblesOn) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        bubbles.forEach(b => {
+          b.y -= b.speed;
+          b.wobble += b.wobbleSpeed;
+          b.x += Math.sin(b.wobble) * 0.55;
+          if (b.y < -b.r * 3) { b.y = canvas.height + b.r; b.x = Math.random() * canvas.width; }
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(100,210,255,${b.opacity})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.26, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${b.opacity * 0.65})`;
+          ctx.fill();
+        });
+        this._bubblesRAF = requestAnimationFrame(draw);
+      };
+      draw();
+    }, 200);
+  }
+
+  _stopBubbles() {
+    this._bubblesOn = false;
+    if (this._bubblesRAF) { cancelAnimationFrame(this._bubblesRAF); this._bubblesRAF = null; }
+    const c = document.getElementById('bubbles-canvas');
+    if (c) { const ctx = c.getContext('2d'); if(ctx) ctx.clearRect(0,0,c.width,c.height); }
+  }
+
+  _stopConfetti() {
+    this._confettiOn = false;
+    if (this._confettiRAF) { cancelAnimationFrame(this._confettiRAF); this._confettiRAF = null; }
+    const c = document.getElementById('confetti-canvas');
+    if (c) c.getContext('2d').clearRect(0,0,c.width,c.height);
+  }
+
+  _clearAll() {
+    this._endingQ = false;
+    this._clearTimer();
+    this._aiTimers.forEach(t => clearTimeout(t)); this._aiTimers = [];
+    this._revealTimers.forEach(t => clearTimeout(t)); this._revealTimers = [];
+    this._stopConfetti();
+    this._stopBubbles();
+  }
+
+  // ── FISH GENERATOR ───────────────────────────
+  _makeFish(id, color, w, h, swimming) {
+    const type = (id - 1) % 7;
+    const st = {
+      display:'block', fill:color,
+      filter:'drop-shadow(0 2px 10px rgba(0,0,0,0.8))',
+      animation: swimming ? 'swim 0.7s ease-in-out infinite' : 'swimIdle 2.5s ease-in-out infinite',
+    };
+    const eyeR = [
+      React.createElement('circle',{key:'ew',cx:0,cy:0,r:0}), // placeholder
+    ];
+    const mkEye = (cx,cy,r) => [
+      React.createElement('circle',{key:'ew',cx,cy,r:r+1.5,fill:'white'}),
+      React.createElement('circle',{key:'ep',cx:cx+0.5,cy,r,fill:'rgba(0,0,0,0.82)'}),
+      React.createElement('circle',{key:'eg',cx:cx+1.2,cy:cy-r*0.45,r:r*0.35,fill:'white',opacity:0.75}),
+    ];
+    const shine = (cx,cy,rx2,ry2,rot) =>
+      React.createElement('ellipse',{key:'sh',cx,cy,rx:rx2,ry:ry2,fill:'rgba(255,255,255,0.14)',transform:`rotate(${rot},${cx},${cy})`});
+
+    const fishDefs = [
+      // 0 — Pez tropical (oval clásico)
+      () => [
+        React.createElement('path',{key:'tail',d:'M16,35 L1,16 L1,54 Z'}),
+        React.createElement('ellipse',{key:'body',cx:53,cy:35,rx:35,ry:21}),
+        React.createElement('path',{key:'dfin',d:'M34,15 Q50,-1 67,14',fill:'none',stroke:color,strokeWidth:5,strokeLinecap:'round'}),
+        React.createElement('path',{key:'afin',d:'M44,54 L57,67 L38,63 Z'}),
+        React.createElement('path',{key:'gill',d:'M42,15 Q37,35 42,55',stroke:'rgba(0,0,0,0.15)',fill:'none',strokeWidth:2.5}),
+        ...mkEye(75,29,3.5), shine(57,30,13,7,-12),
+      ],
+      // 1 — Pez ángel (cuerpo alto)
+      () => [
+        React.createElement('path',{key:'tail',d:'M18,35 L2,20 L2,50 Z'}),
+        React.createElement('ellipse',{key:'body',cx:53,cy:35,rx:30,ry:27}),
+        React.createElement('path',{key:'dfin',d:'M36,9 Q53,-5 68,10',fill:'none',stroke:color,strokeWidth:5,strokeLinecap:'round'}),
+        React.createElement('path',{key:'afin',d:'M36,60 Q53,74 68,61',fill:'none',stroke:color,strokeWidth:5,strokeLinecap:'round'}),
+        React.createElement('path',{key:'gill',d:'M42,11 Q36,35 42,59',stroke:'rgba(0,0,0,0.15)',fill:'none',strokeWidth:2.5}),
+        ...mkEye(73,28,3.5), shine(55,28,11,9,-8),
+      ],
+      // 2 — Goldfish / carpa (cola abanico)
+      () => [
+        React.createElement('path',{key:'tail',d:'M16,35 L1,14 L9,35 L1,56 Z'}),
+        React.createElement('ellipse',{key:'body',cx:55,cy:35,rx:32,ry:24}),
+        React.createElement('path',{key:'dfin',d:'M40,12 Q55,0 68,12',fill:'none',stroke:color,strokeWidth:5,strokeLinecap:'round'}),
+        React.createElement('path',{key:'afin',d:'M40,58 Q55,70 68,58',fill:'none',stroke:color,strokeWidth:5,strokeLinecap:'round'}),
+        React.createElement('path',{key:'gill',d:'M44,14 Q39,35 44,56',stroke:'rgba(0,0,0,0.14)',fill:'none',strokeWidth:2.5}),
+        ...mkEye(75,27,4), shine(59,27,12,9,-10),
+      ],
+      // 3 — Pez espada (alargado)
+      () => [
+        React.createElement('path',{key:'tail',d:'M14,35 L1,22 L1,48 Z'}),
+        React.createElement('ellipse',{key:'body',cx:51,cy:35,rx:38,ry:15}),
+        React.createElement('path',{key:'sword',d:'M89,34 L102,32 L102,38 Z'}),
+        React.createElement('path',{key:'dfin',d:'M38,21 Q54,10 66,20',fill:'none',stroke:color,strokeWidth:4,strokeLinecap:'round'}),
+        React.createElement('path',{key:'afin',d:'M44,49 L55,60 L37,57 Z'}),
+        React.createElement('path',{key:'gill',d:'M40,21 Q36,35 40,50',stroke:'rgba(0,0,0,0.13)',fill:'none',strokeWidth:2}),
+        ...mkEye(72,30,3), shine(54,31,13,6,-8),
+      ],
+      // 4 — Pez globo (redondo con pinchos)
+      () => [
+        React.createElement('path',{key:'tail',d:'M17,35 L2,22 L2,48 Z'}),
+        React.createElement('circle',{key:'body',cx:55,cy:35,r:26}),
+        React.createElement('path',{key:'spines',d:'M45,9 L47,1 L49,9 M57,8 L59,0 L61,8 M37,15 L38,7 L41,15',stroke:color,fill:color,strokeWidth:1.5,strokeLinecap:'round'}),
+        React.createElement('path',{key:'spines2',d:'M45,61 L47,69 L49,61 M57,62 L59,70 L61,62',stroke:color,fill:color,strokeWidth:1.5,strokeLinecap:'round'}),
+        React.createElement('path',{key:'gill',d:'M44,12 Q38,35 44,58',stroke:'rgba(0,0,0,0.13)',fill:'none',strokeWidth:2}),
+        ...mkEye(72,27,4.5), shine(57,30,13,11,0),
+      ],
+      // 5 — Tiburón (torpedo, aleta triangular)
+      () => [
+        React.createElement('path',{key:'tail',d:'M13,35 L1,24 L5,35 L1,46 Z'}),
+        React.createElement('ellipse',{key:'body',cx:51,cy:36,rx:38,ry:17}),
+        React.createElement('path',{key:'dfin',d:'M45,20 L58,3 L65,20 Z'}),
+        React.createElement('path',{key:'pfin',d:'M37,52 L50,65 L35,59 Z'}),
+        React.createElement('path',{key:'gill',d:'M38,20 Q34,36 38,52',stroke:'rgba(0,0,0,0.12)',fill:'none',strokeWidth:2}),
+        ...mkEye(73,30,3.5), shine(53,32,14,7,-6),
+      ],
+      // 6 — Pez payaso (rayas, cuerpo oval)
+      () => [
+        React.createElement('path',{key:'tail',d:'M16,35 L1,18 L1,52 Z'}),
+        React.createElement('ellipse',{key:'body',cx:53,cy:35,rx:34,ry:22}),
+        React.createElement('rect',{key:'stripe1',x:44,y:14,width:7,height:42,fill:'rgba(255,255,255,0.32)',rx:3}),
+        React.createElement('rect',{key:'stripe2',x:59,y:17,width:5,height:36,fill:'rgba(255,255,255,0.2)',rx:2}),
+        React.createElement('path',{key:'dfin',d:'M35,14 Q50,2 63,13',fill:'none',stroke:color,strokeWidth:5,strokeLinecap:'round'}),
+        React.createElement('path',{key:'afin',d:'M41,55 L53,67 L37,63 Z'}),
+        React.createElement('path',{key:'gill',d:'M40,15 Q35,35 40,55',stroke:'rgba(0,0,0,0.13)',fill:'none',strokeWidth:2.5}),
+        ...mkEye(75,28,4), shine(55,29,12,8,-10),
+      ],
+    ];
+    const children = fishDefs[type]();
+    return React.createElement('svg',{viewBox:'0 0 100 70',width:w,height:h,style:st}, ...children);
+  }
+
+  // ── RENDER VALS ──────────────────────────────
+  renderVals() {
+    const s = this.state;
+
+    const SH = [
+      React.createElement('svg',{viewBox:"0 0 16 16",width:16,height:16,key:'t'},React.createElement('polygon',{points:"8,1 15,15 1,15",fill:"rgba(255,255,255,0.92)"})),
+      React.createElement('svg',{viewBox:"0 0 16 16",width:16,height:16,key:'d'},React.createElement('polygon',{points:"8,1 15,8 8,15 1,8",fill:"rgba(255,255,255,0.92)"})),
+      React.createElement('svg',{viewBox:"0 0 16 16",width:16,height:16,key:'c'},React.createElement('circle',{cx:8,cy:8,r:7,fill:"rgba(255,255,255,0.92)"})),
+      React.createElement('svg',{viewBox:"0 0 16 16",width:16,height:16,key:'s'},React.createElement('rect',{x:1,y:1,width:14,height:14,rx:2,fill:"rgba(255,255,255,0.92)"})),
+    ];
+    const OBORD = ['#FF6B8A','#FFD166','#00E5C8','#B47FFF'];
+    const OBG   = ['rgba(230,57,70,0.12)','rgba(240,165,0,0.12)','rgba(0,191,165,0.12)','rgba(123,47,190,0.12)'];
+    const OBG2  = ['rgba(230,57,70,0.32)','rgba(240,165,0,0.32)','rgba(0,191,165,0.32)','rgba(123,47,190,0.32)'];
+
+    // ── PLAYER MODE VALS ──
+    if (s.isPlayerMode) {
+      const playerOpciones = s.playerQ ? s.playerQ.o.map((texto, i) => ({
+        texto, shapeEl: SH[i],
+        bStyle: {
+          display:'flex', alignItems:'center', gap:10, padding:'14px 12px',
+          background: s.playerAnswered && s.playerSelectedOpcion === i ? OBG2[i] : 'rgba(0,20,55,0.65)',
+          border: '1px solid ' + (s.playerAnswered && s.playerSelectedOpcion === i ? OBORD[i] : OBORD[i] + '44'),
+          borderRadius:12, color:'#fff', cursor: s.playerAnswered ? 'not-allowed' : 'pointer',
+          textAlign:'left', minHeight:72, opacity: s.playerAnswered && s.playerSelectedOpcion !== i ? 0.35 : 1,
+          fontFamily:"'Barlow Condensed',sans-serif", fontWeight:600, transition:'all 0.18s',
+          boxShadow: s.playerAnswered && s.playerSelectedOpcion === i ? ('0 0 18px ' + OBORD[i] + '66') : '0 2px 10px rgba(0,0,0,0.45)',
+          backdropFilter:'blur(4px)',
+        },
+        handler: () => this.playerAnswer(i),
+      })) : [];
+
+      return {
+        isPlayerMode: true, isHostMode: false,
+        isPortada:false, isSala:false, isCarrera:false, isReveal:false, isCierre:false,
+        playerColor: s.playerColor,
+        playerName: s.playerName,
+        playerRoomCode: s.playerRoomCode,
+        playerIsConnecting: s.playerGameState === 'connecting',
+        playerIsError: s.playerGameState === 'error',
+        playerIsWaiting: s.playerGameState === 'waiting',
+        playerIsQuestion: s.playerGameState === 'question',
+        playerAnswered: s.playerAnswered,
+        playerIsResult: s.playerGameState === 'result',
+        playerIsContinue: s.playerGameState === 'continue',
+        playerIsWon: s.playerGameState === 'won',
+        playerIsFinished: s.playerGameState === 'finished',
+        playerOpciones,
+        playerQText: s.playerQ ? s.playerQ.p : '',
+        playerQCategory: s.playerQ ? (s.playerQ.cat === 'NEM' ? 'NUEVA ESCUELA MEXICANA' : 'CULTURA GENERAL') : '',
+        playerPosition: s.playerPosition,
+        playerResultText: s.playerResult ? (s.playerResult.correcto ? 'CORRECTO' : 'INCORRECTO') : '',
+        playerResultColor: s.playerResult ? (s.playerResult.correcto ? '#2DC653' : '#E63946') : '#fff',
+        playerAdvText: s.playerResult ? (s.playerResult.avance > 0 ? '+' + s.playerResult.avance : '—') : '',
+        playerPremio: s.playerPremio,
+        playerFishEl: this._makeFish(s.playerNum, s.playerColor, 80, 56, false),
+        timerWidth: s.timerPct + '%',
+        timerColor: s.timerPct > 50 ? '#00BFA5' : s.timerPct > 25 ? '#F0A500' : '#E63946',
+        timerSecs: s.timerSecs,
+        // unused host vals
+        hasGanadores:false, ganadores:[], showQRSection:false, showProjectorSection:false,
+        qrRacePlayers:[], racePlayers:[], connectedCount:0, racePlayerCount:0, roomCode:'',
+        connectedColor:'#fff', isMultiplayerMode:false,
+      };
+    }
+
+    // ── HOST MODE VALS ──
+    const revealJ = s.revealGanadorId ? JUGADORES_DATA.find(j => j.id === s.revealGanadorId) : null;
+    const revealColor = s.revealGanadorId ? (COLORES[s.revealGanadorId-1] || '#fff') : '#fff';
+
+    const opciones = s.currentQ ? s.currentQ.o.map((texto, i) => ({
+      texto, shapeEl: SH[i],
+      bStyle: {
+        display:'flex', alignItems:'center', gap:10, padding:'10px 14px',
+        background: s.clickedOp === i ? OBG2[i] : 'rgba(0,20,55,0.65)',
+        border: '1px solid ' + (s.clickedOp === i ? OBORD[i] : OBORD[i] + '44'),
+        borderRadius:10, color:'#fff', cursor:'pointer', textAlign:'left', minHeight:52,
+        fontFamily:"'Barlow Condensed',sans-serif", fontSize:'clamp(0.85rem,1.7vw,1rem)', fontWeight:600,
+        transition:'background 0.15s,border-color 0.15s,box-shadow 0.15s',
+        boxShadow: s.clickedOp === i ? ('0 0 14px ' + OBORD[i] + '66') : '0 2px 8px rgba(0,0,0,0.4)',
+        backdropFilter:'blur(4px)',
+      },
+      hStyle: { background: OBG2[i], borderColor: OBORD[i], boxShadow:'0 0 14px ' + OBORD[i] + '55' },
+      handler: () => this.clickOpcion(i),
+    })) : [];
+
+    const caballos = s.racePlayers.map((p, idx) => {
+      const pct = 7 + (p.posicion / 20) * 81;
+      const swimming = p.posicion > 0 && s.fase === 'pregunta';
+      return {
+        ...p,
+        laneStyle: { flex:1, position:'relative', minHeight:58, background: idx % 2 === 0 ? 'linear-gradient(90deg,rgba(0,50,110,0.28),rgba(0,30,70,0.18))' : 'linear-gradient(90deg,rgba(0,20,60,0.18),rgba(0,15,45,0.12))', borderBottom: idx < s.racePlayers.length-1 ? '1px solid rgba(0,160,255,0.1)' : 'none' },
+        horseWrapStyle: { position:'absolute', left: pct + '%', bottom:4, display:'flex', flexDirection:'column', alignItems:'flex-start', transition:'left 0.95s cubic-bezier(0.16,1,0.3,1)', zIndex:2 },
+        galopStyle: { display:'block' },
+        fishEl: this._makeFish(p.id, p.color, 72, 50, swimming),
+        advStyle: p.showAdvance ? { position:'absolute', top:-32, left:4, fontFamily:"'Bebas Neue',sans-serif", fontSize:'1.55rem', color:'#FFD700', textShadow:'0 2px 5px rgba(0,0,0,1)', pointerEvents:'none', whiteSpace:'nowrap', zIndex:12, animation:'floatUp 1.3s ease-out forwards' } : { display:'none' },
+        advText: p.lastAdvance > 0 ? '+' + p.lastAdvance : '',
+      };
+    });
+
+    const resultados = s.fase === 'resultado' ? s.racePlayers.map(p => {
+      const ans = s.answers[p.id] || { correcto:false, avance:0 };
+      return {
+        id:p.id, nombre:p.nombre, color:p.color,
+        advTxt: ans.avance > 0 ? '+' + ans.avance : '—',
+        badgeStyle: ans.avance > 0 ? { padding:'2px 8px', background:'rgba(0,191,165,0.2)', border:'1px solid rgba(0,191,165,0.4)', borderRadius:3, fontSize:'0.82rem', color:'#00BFA5', fontFamily:"'Bebas Neue',sans-serif" } : { padding:'2px 8px', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:3, fontSize:'0.82rem', color:'rgba(255,255,255,0.28)', fontFamily:"'Bebas Neue',sans-serif" },
+      };
+    }) : [];
+
+    const racePlayers = s.racePlayers.map(p => ({
+      ...p,
+      cardStyle: { padding:'12px 18px', background: 'linear-gradient(135deg,' + p.color + '22,rgba(0,30,80,0.6))', border: '1px solid ' + p.color + '88', borderRadius:10, boxShadow:'0 0 14px ' + p.color + '22,inset 0 1px 0 rgba(255,255,255,0.06)' },
+      fishEl: this._makeFish(p.id, p.color, 42, 29, false),
+    }));
+
+    // QR section
+    const baseUrl = typeof window !== 'undefined' ? window.location.href.split('#')[0] : '';
+    const connectedInRace = s.connectedNums.filter(num => s.racePlayers.some(p => p.id === num)).length;
+    const racePlayerCount = s.racePlayers.length;
+    const qrRacePlayers = s.racePlayers.map(p => {
+      const playerUrl = baseUrl + '#join/' + s.roomCode + '/' + p.id;
+      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(playerUrl) + '&bgcolor=ffffff&color=060618';
+      const isConn = s.connectedNums.includes(p.id);
+      return {
+        ...p,
+        qrUrl,
+        statusText: isConn ? 'CONECTADO' : 'ESPERANDO...',
+        statusColor: isConn ? '#2DC653' : 'rgba(255,255,255,0.28)',
+        cardStyle: {
+          padding: '12px', textAlign: 'center',
+          background: isConn
+            ? 'linear-gradient(135deg,rgba(0,191,165,0.18),rgba(0,30,80,0.7))'
+            : 'linear-gradient(135deg,rgba(0,20,60,0.6),rgba(0,10,35,0.8))',
+          border: '1px solid ' + (isConn ? 'rgba(0,220,180,0.45)' : 'rgba(0,100,200,0.18)'),
+          borderRadius: 10,
+          boxShadow: isConn ? '0 0 18px rgba(0,191,165,0.2),inset 0 1px 0 rgba(0,255,200,0.08)' : '0 2px 8px rgba(0,0,0,0.4)',
+          animation: isConn ? 'connPop 0.35s ease-out' : 'none',
+        },
+      };
+    });
+
+    const allWinners = s.ganadores.map(g => ({
+      ...g,
+      cardStyle: { padding:'14px 16px', background: 'linear-gradient(135deg,' + g.color + '1a,rgba(0,20,60,0.7))', border:'1px solid ' + g.color + '77', borderRadius:10, boxShadow:'0 0 18px ' + g.color + '1a,inset 0 1px 0 rgba(255,255,255,0.05)' },
+    }));
+
+    return {
+      isPlayerMode: false, isHostMode: true,
+      isPortada: s.pantalla === 'portada',
+      isSala:    s.pantalla === 'sala',
+      isCarrera: s.pantalla === 'carrera',
+      isReveal:  s.pantalla === 'reveal',
+      isCierre:  s.pantalla === 'cierre',
+
+      onIniciar:    () => this.iniciar(),
+      onIniciarQR:  () => this.iniciarQR(),
+      onIrAMenu:    () => this.irAMenu(),
+
+      raceNum: s.raceNum,
+      racePlayers,
+      ganadores: s.ganadores,
+      hasGanadores: s.ganadores.length > 0,
+      bolsaCount: s.bolsa.length,
+      onIniciarCarrera: () => this.iniciarCarrera(),
+
+      showQRSection: s.pantalla === 'sala' && s.isMultiplayerMode,
+      showProjectorSection: s.pantalla === 'sala' && !s.isMultiplayerMode,
+      isMultiplayerMode: s.isMultiplayerMode,
+      roomCode: s.roomCode,
+      connectedCount: connectedInRace,
+      racePlayerCount,
+      connectedColor: connectedInRace >= racePlayerCount ? '#2DC653' : connectedInRace > 0 ? '#F0A500' : 'rgba(255,255,255,0.35)',
+      qrRacePlayers,
+
+      preguntaTexto: s.currentQ ? s.currentQ.p : '...',
+      questionCategory: s.currentQ && s.currentQ.cat === 'NEM' ? 'NUEVA ESCUELA MEXICANA' : 'CULTURA GENERAL',
+      questionNum: s.questionIdx + 1,
+      questionTotal: 20,
+      opciones,
+      timerWidth: s.timerPct + '%',
+      timerColor: s.timerPct > 50 ? '#00BFA5' : s.timerPct > 25 ? '#F0A500' : '#E63946',
+      timerSecs: s.timerSecs,
+      showQuestion: s.fase === 'pregunta',
+      showResult:   s.fase === 'resultado',
+      caballos,
+      resultados,
+      onSkip: () => this.skipQ(),
+
+      revealIs1: s.revealCountdown === 1,
+      revealIs2: s.revealCountdown === 2,
+      revealIs3: s.revealCountdown === 3,
+      revealShowPrize: s.revealShowPrize,
+      revealNombre: revealJ ? revealJ.nombre : '',
+      revealPremio: revealJ ? revealJ.premio : '—',
+      revealComision: revealJ ? (revealJ.comision || '') : '',
+      revealColor,
+      flashStyle: s.revealFlash ? { position:'absolute', top:0, left:0, right:0, bottom:0, background:'#fff', zIndex:60, animation:'revealFlash 0.25s ease-out both' } : { display:'none' },
+      onContinuar: () => this.continuar(),
+
+      allWinners,
+      onReiniciar: () => this.reiniciar(),
+
+      // player mode passthrough (unused in host mode)
+      playerColor:'#fff', playerName:'', playerRoomCode:'',
+      playerIsConnecting:false, playerIsError:false, playerIsWaiting:false,
+      playerIsQuestion:false, playerAnswered:false, playerIsResult:false,
+      playerIsContinue:false, playerIsWon:false, playerIsFinished:false,
+      playerOpciones:[], playerQText:'', playerQCategory:'',
+      playerPosition:0, playerResultText:'', playerResultColor:'#fff',
+      playerAdvText:'', playerPremio:'',
+      playerFishEl: null,
+    };
+  }
+}
+</script>
+</body>
+</html>

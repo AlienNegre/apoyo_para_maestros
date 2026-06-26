@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#060618; }
+    @media print {
+      .no-print { display:none !important; }
+      body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      .print-page { padding:10px !important; }
+    }
+  </style>
+</helmet>
+
+<div class="print-page" style="min-height:100vh;background:#060618;color:#fff;font-family:'Barlow Condensed',sans-serif;padding:22px 26px">
+
+  <!-- ── Config bar (se oculta al imprimir) ── -->
+  <div class="no-print" style="margin-bottom:22px;padding:18px 22px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid rgba(255,255,255,0.09)">
+    <div style="display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <div style="font-size:0.6rem;letter-spacing:0.2em;color:rgba(255,255,255,0.38);text-transform:uppercase;margin-bottom:5px">URL del juego publicado</div>
+        <input value="{{ gameUrl }}" onInput="{{ onUrlChange }}" placeholder="https://..." style="width:100%;padding:9px 13px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:5px;color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;outline:none" />
+      </div>
+      <div>
+        <div style="font-size:0.6rem;letter-spacing:0.2em;color:rgba(255,255,255,0.38);text-transform:uppercase;margin-bottom:5px">Código de sala</div>
+        <input value="{{ roomCode }}" onInput="{{ onCodeChange }}" placeholder="NADO2026" style="width:150px;padding:9px 13px;background:rgba(0,0,0,0.3);border:2px solid #FFD700;border-radius:5px;color:#FFD700;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:0.25em;text-transform:uppercase;outline:none;text-align:center" />
+      </div>
+      <button onClick="{{ onPrint }}" style="padding:11px 30px;background:#D4156B;border:none;border-radius:6px;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:0.1em;color:#fff;cursor:pointer;box-shadow:0 4px 0 #8a0042;white-space:nowrap">
+        IMPRIMIR QRs
+      </button>
+      <a href="index.html" style="padding:11px 24px;background:rgba(255,215,0,0.08);border:2px solid rgba(255,215,0,0.4);border-radius:6px;font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:0.1em;color:#FFD700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:7px">
+        ← IR AL JUEGO
+      </a>
+    </div>
+    <div style="margin-top:10px;font-size:0.68rem;color:rgba(255,255,255,0.28);line-height:1.55">
+      Cada maestro escanea su QR personal para unirse al juego en su celular. El <strong style="color:rgba(255,215,0,0.7)">Código de sala</strong> debe coincidir con el que aparece en pantalla cuando el anfitrión inicia <em>MULTIJUGADOR (con QR)</em>.
+    </div>
+  </div>
+
+  <!-- ── Encabezado ── -->
+  <div style="text-align:center;margin-bottom:18px">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);color:#FFD700;letter-spacing:0.08em;line-height:1">NADO DEL SABER — CÓDIGOS QR</div>
+    <div style="font-size:0.72rem;letter-spacing:0.2em;color:rgba(255,255,255,0.35);text-transform:uppercase;margin-top:4px">
+      Ciclo Escolar 2025–2026 &nbsp;·&nbsp; Sala:&nbsp;<span style="color:#FFD700;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:0.22em">{{ roomCode }}</span>
+    </div>
+    <div style="height:1.5px;background:linear-gradient(90deg,transparent,#D4156B 25%,#FFD700 50%,#D4156B 75%,transparent);margin:10px auto 0;width:50%;max-width:420px"></div>
+  </div>
+
+  <!-- ── Grid de QRs ── -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    <sc-for list="{{ qrCards }}" as="card" hint-placeholder-count="15">
+      <div style="{{ card.cardStyle }}">
+        <!-- Nombre -->
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <div style="width:9px;height:9px;border-radius:50%;background:{{ card.color }};flex-shrink:0;box-shadow:0 0 7px {{ card.color }}"></div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.04em;line-height:1">{{ card.nombre }}</div>
+        </div>
+        <!-- QR centrado -->
+        <div style="display:flex;justify-content:center">
+          <img src="{{ card.qrUrl }}" width="130" height="130" style="border-radius:7px;background:#fff;padding:5px;display:block" />
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const QR_JUGADORES = [
+  {id:1,  nombre:"Luz",            premio:"1° A",        comision:"Biblioteca",                                              color:'#E63946'},
+  {id:2,  nombre:"Lucero",         premio:"1° B",        comision:"Secretaria CTE",                                          color:'#D4156B'},
+  {id:3,  nombre:"Sara",           premio:"2° A",        comision:"Material Didáctico",                                      color:'#F0A500'},
+  {id:4,  nombre:"Luis Alberto",   premio:"2° B",        comision:"Protección Civil y Difusión Escolar",                     color:'#00BFA5'},
+  {id:5,  nombre:"Yasmín",         premio:"3° A",        comision:"Acción Social",                                           color:'#7B2FBE'},
+  {id:6,  nombre:"Laura",          premio:"3° B",        comision:"Acción Social",                                           color:'#FF6B35'},
+  {id:7,  nombre:"Silvia",         premio:"4° A",        comision:"Material Didáctico",                                      color:'#2DC653'},
+  {id:8,  nombre:"Javier",         premio:"4° B",        comision:"Comedor",                                                 color:'#4CC9F0'},
+  {id:9,  nombre:"Yesenia Juárez", premio:"5° A",        comision:"Apoyo Secretaria CTE",                                    color:'#FFD700'},
+  {id:10, nombre:"Lupita",         premio:"5° B",        comision:"Cuadro de Honor, Higiene, Puntualidad y Asistencia",      color:'#FF85A1'},
+  {id:11, nombre:"Yunuen",         premio:"6° A",        comision:"Huerto Escolar, Medicinal y Túnel",                       color:'#0F9E94'},
+  {id:12, nombre:"Yesenia Briones",premio:"6° B",        comision:"Huerto Escolar, Medicinal y Túnel",                       color:'#A7C957'},
+  {id:13, nombre:"Atilano",        premio:"EDUC. FÍS.",  comision:"Apoyo Acción Social",                                     color:'#C77DFF'},
+  {id:14, nombre:"Rosy",           premio:"EDUC. ESP.",  comision:"Apoyo Biblioteca",                                        color:'#74B0FF'},
+  {id:15, nombre:"Eduardo",        premio:"INTENDENCIA", comision:"Audio",                                                   color:'#F72585'},
+];
+
+class Component extends DCLogic {
+  state = { gameUrl: '', roomCode: 'NADO2026' };
+
+  componentDidMount() {
+    try {
+      const base = window.location.href.split('#')[0];
+      const gameUrl = base
+        .replace(/qr\.html(\?.*)?$/, 'index.html');
+      this.setState({ gameUrl });
+    } catch(e) {}
+  }
+
+  renderVals() {
+    const { gameUrl, roomCode } = this.state;
+    const ready = gameUrl && roomCode;
+
+    const qrCards = QR_JUGADORES.map(j => {
+      const joinUrl = ready
+        ? (gameUrl + '#join/' + roomCode + '/' + j.id)
+        : 'Configura la URL y el código de sala';
+      const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=216x216&data='
+        + encodeURIComponent(joinUrl)
+        + '&bgcolor=ffffff&color=060618&margin=3';
+      return {
+        ...j,
+        qrUrl,
+        joinUrl: ready ? joinUrl : '—',
+        cardStyle: {
+          padding: '12px 13px',
+          background: j.color + '14',
+          border: '1.5px solid ' + j.color + '55',
+          borderRadius: '8px',
+        },
+      };
+    });
+
+    return {
+      qrCards,
+      gameUrl,
+      roomCode,
+      onUrlChange:  (e) => this.setState({ gameUrl: e.target.value }),
+      onCodeChange: (e) => this.setState({ roomCode: e.target.value.toUpperCase() }),
+      onPrint: () => window.print(),
+    };
+  }
+}
+</script>
+</body>
+</html>

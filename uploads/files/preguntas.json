@@ -1,0 +1,1213 @@
+{
+  "meta": {
+    "titulo": "Banco de preguntas — Galope del Saber",
+    "temas": [
+      "Cultura General (q001-q050)",
+      "Nueva Escuela Mexicana (q051-q100)"
+    ],
+    "total": 100,
+    "formato": "'correcta' = índice (0–3) de la opción correcta dentro de 'opciones'"
+  },
+  "preguntas": [
+    {
+      "id": "q001",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es la capital de México?",
+      "opciones": [
+        "Ciudad de México",
+        "Guadalajara",
+        "Monterrey",
+        "Puebla"
+      ],
+      "correcta": 0
+    },
+    {
+      "id": "q002",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántos continentes hay?",
+      "opciones": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correcta": 2
+    },
+    {
+      "id": "q003",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el planeta más cercano al Sol?",
+      "opciones": [
+        "Venus",
+        "Marte",
+        "Tierra",
+        "Mercurio"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q004",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el océano más grande?",
+      "opciones": [
+        "Atlántico",
+        "Índico",
+        "Ártico",
+        "Pacífico"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q005",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Quién escribió Don Quijote de la Mancha?",
+      "opciones": [
+        "Octavio Paz",
+        "Sor Juana",
+        "Miguel de Cervantes",
+        "Pablo Neruda"
+      ],
+      "correcta": 2
+    },
+    {
+      "id": "q006",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántos días tiene una semana?",
+      "opciones": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correcta": 2
+    },
+    {
+      "id": "q007",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el símbolo químico del agua?",
+      "opciones": [
+        "CO₂",
+        "O₂",
+        "NaCl",
+        "H₂O"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q008",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué animal es conocido como el rey de la selva?",
+      "opciones": [
+        "Tigre",
+        "Elefante",
+        "Jirafa",
+        "León"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q009",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el resultado de 8 × 7?",
+      "opciones": [
+        "48",
+        "54",
+        "56",
+        "64"
+      ],
+      "correcta": 2
+    },
+    {
+      "id": "q010",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué idioma se habla principalmente en Brasil?",
+      "opciones": [
+        "Español",
+        "Inglés",
+        "Francés",
+        "Portugués"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q011",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántos meses tiene un año?",
+      "opciones": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "correcta": 2
+    },
+    {
+      "id": "q012",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el satélite natural de la Tierra?",
+      "opciones": [
+        "Marte",
+        "Sol",
+        "Venus",
+        "Luna"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q013",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué gas respiramos principalmente?",
+      "opciones": [
+        "Hidrógeno",
+        "Dióxido de carbono",
+        "Helio",
+        "Oxígeno"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q014",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es la montaña más alta del mundo?",
+      "opciones": [
+        "K2",
+        "Aconcagua",
+        "Kilimanjaro",
+        "Everest"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q015",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Quién fue el primer presidente de México?",
+      "opciones": [
+        "Benito Juárez",
+        "Porfirio Díaz",
+        "Vicente Guerrero",
+        "Guadalupe Victoria"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q016",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántos estados tiene México?",
+      "opciones": [
+        "30",
+        "31",
+        "33",
+        "32"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q017",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué instrumento mide la temperatura?",
+      "opciones": [
+        "Barómetro",
+        "Cronómetro",
+        "Regla",
+        "Termómetro"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q018",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el río más largo del mundo?",
+      "opciones": [
+        "Bravo",
+        "Yangtsé",
+        "Mississippi",
+        "Nilo"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q019",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué planeta es conocido como el planeta rojo?",
+      "opciones": [
+        "Mercurio",
+        "Venus",
+        "Marte",
+        "Saturno"
+      ],
+      "correcta": 2
+    },
+    {
+      "id": "q020",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántos lados tiene un triángulo?",
+      "opciones": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correcta": 1
+    },
+    {
+      "id": "q021",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Quién pintó la Mona Lisa?",
+      "opciones": [
+        "Picasso",
+        "Van Gogh",
+        "Dalí",
+        "Leonardo da Vinci"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q022",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el país más grande del mundo?",
+      "opciones": [
+        "China",
+        "Canadá",
+        "Estados Unidos",
+        "Rusia"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q023",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué órgano bombea la sangre?",
+      "opciones": [
+        "Pulmón",
+        "Hígado",
+        "Riñón",
+        "Corazón"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q024",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántas horas tiene un día?",
+      "opciones": [
+        "12",
+        "18",
+        "24",
+        "30"
+      ],
+      "correcta": 2
+    },
+    {
+      "id": "q025",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué color resulta de mezclar azul y amarillo?",
+      "opciones": [
+        "Naranja",
+        "Rojo",
+        "Morado",
+        "Verde"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q026",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el animal más grande del mundo?",
+      "opciones": [
+        "Elefante",
+        "Tiburón blanco",
+        "Jirafa",
+        "Ballena azul"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q027",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué continente tiene más países?",
+      "opciones": [
+        "América",
+        "Europa",
+        "Asia",
+        "África"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q028",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Quién descubrió América para Europa en 1492?",
+      "opciones": [
+        "Hernán Cortés",
+        "Magallanes",
+        "Vasco da Gama",
+        "Cristóbal Colón"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q029",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué estrella ilumina la Tierra?",
+      "opciones": [
+        "Sirio",
+        "Alfa Centauri",
+        "Polaris",
+        "Sol"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q030",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el resultado de 100 ÷ 10?",
+      "opciones": [
+        "5",
+        "20",
+        "15",
+        "10"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q031",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el idioma más hablado del mundo por número de hablantes nativos?",
+      "opciones": [
+        "Inglés",
+        "Español",
+        "Hindi",
+        "Chino mandarín"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q032",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué metal es líquido a temperatura ambiente?",
+      "opciones": [
+        "Hierro",
+        "Oro",
+        "Plata",
+        "Mercurio"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q033",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es la moneda de México?",
+      "opciones": [
+        "Dólar",
+        "Euro",
+        "Peso argentino",
+        "Peso mexicano"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q034",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué animal pone huevos y es mamífero?",
+      "opciones": [
+        "Perro",
+        "Gato",
+        "Caballo",
+        "Ornitorrinco"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q035",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es la fórmula del dióxido de carbono?",
+      "opciones": [
+        "CO",
+        "H₂O",
+        "O₂",
+        "CO₂"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q036",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántos colores tiene el arcoíris?",
+      "opciones": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "correcta": 2
+    },
+    {
+      "id": "q037",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué país tiene forma de bota?",
+      "opciones": [
+        "España",
+        "Grecia",
+        "Francia",
+        "Italia"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q038",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es la capital de Francia?",
+      "opciones": [
+        "Roma",
+        "Madrid",
+        "Berlín",
+        "París"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q039",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué sentido usamos para percibir los olores?",
+      "opciones": [
+        "Vista",
+        "Oído",
+        "Tacto",
+        "Olfato"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q040",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántos minutos tiene una hora?",
+      "opciones": [
+        "30",
+        "45",
+        "90",
+        "60"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q041",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el mamífero terrestre más grande?",
+      "opciones": [
+        "Rinoceronte",
+        "Hipopótamo",
+        "Jirafa",
+        "Elefante africano"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q042",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué instrumento sirve para observar estrellas?",
+      "opciones": [
+        "Microscopio",
+        "Lupa",
+        "Periscopio",
+        "Telescopio"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q043",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué país ganó el Mundial de Fútbol 2022?",
+      "opciones": [
+        "Francia",
+        "Brasil",
+        "Croacia",
+        "Argentina"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q044",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es la capital de Japón?",
+      "opciones": [
+        "Osaka",
+        "Kioto",
+        "Nagoya",
+        "Tokio"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q045",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué océano baña las costas de México al oeste?",
+      "opciones": [
+        "Atlántico",
+        "Índico",
+        "Ártico",
+        "Pacífico"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q046",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuántos dientes tiene normalmente un adulto?",
+      "opciones": [
+        "28",
+        "30",
+        "34",
+        "32"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q047",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué científico formuló la teoría de la gravedad?",
+      "opciones": [
+        "Einstein",
+        "Galileo",
+        "Tesla",
+        "Isaac Newton"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q048",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Qué país tiene la Torre Eiffel?",
+      "opciones": [
+        "Italia",
+        "Alemania",
+        "España",
+        "Francia"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q049",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es la capital de Tlaxcala?",
+      "opciones": [
+        "Apizaco",
+        "Huamantla",
+        "Chiautempan",
+        "Tlaxcala de Xicohténcatl"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q050",
+      "categoria": "CULTURA_GENERAL",
+      "pregunta": "¿Cuál es el proceso por el que las plantas producen alimento?",
+      "opciones": [
+        "Respiración",
+        "Digestión",
+        "Fermentación",
+        "Fotosíntesis"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q051",
+      "categoria": "NEM",
+      "pregunta": "¿Cuál es el enfoque principal de la Nueva Escuela Mexicana?",
+      "opciones": [
+        "Competencia individual",
+        "Exámenes estandarizados",
+        "Memorización",
+        "Formación integral del estudiante"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q052",
+      "categoria": "NEM",
+      "pregunta": "¿Qué busca promover la NEM?",
+      "opciones": [
+        "Exclusión",
+        "Individualismo",
+        "Competencia extrema",
+        "Inclusión y equidad"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q053",
+      "categoria": "NEM",
+      "pregunta": "¿Quién es el centro del proceso educativo?",
+      "opciones": [
+        "Director",
+        "Supervisor",
+        "Docente",
+        "Estudiante"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q054",
+      "categoria": "NEM",
+      "pregunta": "¿Qué principio favorece la atención a la diversidad?",
+      "opciones": [
+        "Homogeneidad",
+        "Castigo",
+        "Competencia",
+        "Inclusión"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q055",
+      "categoria": "NEM",
+      "pregunta": "¿Qué documento orienta la planeación didáctica?",
+      "opciones": [
+        "Reglamento escolar",
+        "Acta de nacimiento",
+        "CURP",
+        "Programa analítico"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q056",
+      "categoria": "NEM",
+      "pregunta": "¿Cuántos campos formativos contempla el Plan de Estudio 2022?",
+      "opciones": [
+        "3",
+        "5",
+        "6",
+        "4"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q057",
+      "categoria": "NEM",
+      "pregunta": "¿Cuál es un campo formativo?",
+      "opciones": [
+        "Matemáticas aisladas",
+        "Historia aislada",
+        "Física aislada",
+        "Saberes y Pensamiento Científico"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q058",
+      "categoria": "NEM",
+      "pregunta": "¿Qué instrumento permite valorar avances de los alumnos?",
+      "opciones": [
+        "Castigo",
+        "Suspensión",
+        "Reporte policial",
+        "Evaluación formativa"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q059",
+      "categoria": "NEM",
+      "pregunta": "¿Qué promueve la evaluación formativa?",
+      "opciones": [
+        "Solo calificar",
+        "Reprobar",
+        "Clasificar alumnos",
+        "Mejorar aprendizajes"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q060",
+      "categoria": "NEM",
+      "pregunta": "¿Qué es un proyecto comunitario?",
+      "opciones": [
+        "Actividad sin propósito",
+        "Tarea individual",
+        "Examen escrito",
+        "Estrategia vinculada al contexto"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q061",
+      "categoria": "NEM",
+      "pregunta": "¿Qué eje articulador aborda la igualdad entre mujeres y hombres?",
+      "opciones": [
+        "Vida saludable",
+        "Artes",
+        "Lectura",
+        "Igualdad de género"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q062",
+      "categoria": "NEM",
+      "pregunta": "¿Qué eje promueve el cuidado ambiental?",
+      "opciones": [
+        "Tecnología",
+        "Deportes",
+        "Música",
+        "Vida saludable"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q063",
+      "categoria": "NEM",
+      "pregunta": "¿Qué debe considerar el docente al planear?",
+      "opciones": [
+        "Solo contenidos",
+        "Solo exámenes",
+        "Solo asistencia",
+        "Contexto del alumnado"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q064",
+      "categoria": "NEM",
+      "pregunta": "¿La NEM promueve trabajo colaborativo?",
+      "opciones": [
+        "No",
+        "Solo en secundaria",
+        "Solo en primaria",
+        "Sí"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q065",
+      "categoria": "NEM",
+      "pregunta": "¿Qué busca la educación inclusiva?",
+      "opciones": [
+        "Segregar",
+        "Etiquetar",
+        "Excluir",
+        "Garantizar participación de todos"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q066",
+      "categoria": "NEM",
+      "pregunta": "¿Qué es la evaluación diagnóstica?",
+      "opciones": [
+        "La final",
+        "La de certificación",
+        "La administrativa",
+        "La que identifica saberes previos"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q067",
+      "categoria": "NEM",
+      "pregunta": "¿Qué papel tiene la comunidad en la NEM?",
+      "opciones": [
+        "Ninguno",
+        "Muy limitado",
+        "Solo económico",
+        "Participación activa"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q068",
+      "categoria": "NEM",
+      "pregunta": "¿Qué fomenta el pensamiento crítico?",
+      "opciones": [
+        "Memorización exclusiva",
+        "Repetición mecánica",
+        "Copiar textos",
+        "Analizar y reflexionar"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q069",
+      "categoria": "NEM",
+      "pregunta": "¿Qué debe promover un ambiente de aprendizaje?",
+      "opciones": [
+        "Miedo",
+        "Castigo",
+        "Competencia excesiva",
+        "Respeto y participación"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q070",
+      "categoria": "NEM",
+      "pregunta": "¿Qué significa equidad?",
+      "opciones": [
+        "Dar lo mismo a todos",
+        "Excluir diferencias",
+        "Favorecer a unos",
+        "Dar apoyos según necesidades"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q071",
+      "categoria": "NEM",
+      "pregunta": "¿Cuál es una característica de la NEM?",
+      "opciones": [
+        "Humanismo",
+        "Autoritarismo",
+        "Individualismo",
+        "Competencia extrema"
+      ],
+      "correcta": 0
+    },
+    {
+      "id": "q072",
+      "categoria": "NEM",
+      "pregunta": "¿Qué se busca con los proyectos integradores?",
+      "opciones": [
+        "Fragmentar saberes",
+        "Aislar asignaturas",
+        "Memorizar datos",
+        "Integrar conocimientos"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q073",
+      "categoria": "NEM",
+      "pregunta": "¿Qué debe hacer un docente ante barreras de aprendizaje?",
+      "opciones": [
+        "Ignorarlas",
+        "Castigar",
+        "Excluir",
+        "Implementar apoyos"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q074",
+      "categoria": "NEM",
+      "pregunta": "¿Qué promueve la interculturalidad crítica?",
+      "opciones": [
+        "Discriminación",
+        "Superioridad cultural",
+        "Exclusión",
+        "Respeto y diálogo entre culturas"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q075",
+      "categoria": "NEM",
+      "pregunta": "¿Qué es la retroalimentación?",
+      "opciones": [
+        "Castigo",
+        "Regaño",
+        "Sanción",
+        "Orientación para mejorar"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q076",
+      "categoria": "NEM",
+      "pregunta": "¿Cuál es un eje articulador?",
+      "opciones": [
+        "Exámenes",
+        "Tareas",
+        "Calificaciones",
+        "Inclusión"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q077",
+      "categoria": "NEM",
+      "pregunta": "¿Qué favorece la participación estudiantil?",
+      "opciones": [
+        "Silencio obligatorio",
+        "Miedo",
+        "Castigo",
+        "Expresión de ideas"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q078",
+      "categoria": "NEM",
+      "pregunta": "¿Qué busca el trabajo por proyectos?",
+      "opciones": [
+        "Aprendizaje contextualizado",
+        "Memorización",
+        "Aislamiento",
+        "Copia mecánica"
+      ],
+      "correcta": 0
+    },
+    {
+      "id": "q079",
+      "categoria": "NEM",
+      "pregunta": "¿Qué debe respetar el docente?",
+      "opciones": [
+        "Estereotipos",
+        "Discriminación",
+        "Exclusión",
+        "Derechos humanos"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q080",
+      "categoria": "NEM",
+      "pregunta": "¿Qué promueve la cultura de paz?",
+      "opciones": [
+        "Violencia",
+        "Intimidación",
+        "Conflicto permanente",
+        "Resolución pacífica de conflictos"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q081",
+      "categoria": "NEM",
+      "pregunta": "¿Qué instrumento puede usar un docente para evaluar?",
+      "opciones": [
+        "Rúbrica",
+        "Multa",
+        "Castigo",
+        "Sanción"
+      ],
+      "correcta": 0
+    },
+    {
+      "id": "q082",
+      "categoria": "NEM",
+      "pregunta": "¿Qué es la inclusión educativa?",
+      "opciones": [
+        "Excluir alumnos",
+        "Separar grupos",
+        "Etiquetar estudiantes",
+        "Atender la diversidad"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q083",
+      "categoria": "NEM",
+      "pregunta": "¿Qué debe hacer el docente con las familias?",
+      "opciones": [
+        "Evitarlas",
+        "Ignorarlas",
+        "Limitar contacto",
+        "Mantener comunicación"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q084",
+      "categoria": "NEM",
+      "pregunta": "¿Qué es un aprendizaje significativo?",
+      "opciones": [
+        "Memorizar sin comprender",
+        "Repetir conceptos",
+        "Copiar información",
+        "Relacionar saberes con experiencias"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q085",
+      "categoria": "NEM",
+      "pregunta": "¿Qué fomenta la autonomía del estudiante?",
+      "opciones": [
+        "Dependencia total",
+        "Castigo",
+        "Control absoluto",
+        "Toma de decisiones"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q086",
+      "categoria": "NEM",
+      "pregunta": "¿Qué busca la igualdad de género?",
+      "opciones": [
+        "Privilegiar un sexo",
+        "Excluir mujeres",
+        "Excluir hombres",
+        "Mismas oportunidades"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q087",
+      "categoria": "NEM",
+      "pregunta": "¿Qué es una comunidad de aprendizaje?",
+      "opciones": [
+        "Grupo aislado",
+        "Organización cerrada",
+        "Espacio competitivo",
+        "Espacio de colaboración"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q088",
+      "categoria": "NEM",
+      "pregunta": "¿Qué debe privilegiar la evaluación?",
+      "opciones": [
+        "Castigo",
+        "Reprobación",
+        "Comparación",
+        "Mejora continua"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q089",
+      "categoria": "NEM",
+      "pregunta": "¿Qué favorece la lectura en clase?",
+      "opciones": [
+        "Comprensión",
+        "Desinterés",
+        "Aislamiento",
+        "Desmotivación"
+      ],
+      "correcta": 0
+    },
+    {
+      "id": "q090",
+      "categoria": "NEM",
+      "pregunta": "¿Qué busca el eje de vida saludable?",
+      "opciones": [
+        "Sedentarismo",
+        "Malos hábitos",
+        "Consumo excesivo",
+        "Bienestar integral"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q091",
+      "categoria": "NEM",
+      "pregunta": "¿Qué debe reconocer el docente?",
+      "opciones": [
+        "Solo errores",
+        "Solo calificaciones",
+        "Solo disciplina",
+        "Diversidad de aprendizajes"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q092",
+      "categoria": "NEM",
+      "pregunta": "¿Qué promueve el trabajo colaborativo?",
+      "opciones": [
+        "Individualismo",
+        "Aislamiento",
+        "Competencia extrema",
+        "Cooperación"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q093",
+      "categoria": "NEM",
+      "pregunta": "¿Qué son los campos formativos?",
+      "opciones": [
+        "Materias aisladas",
+        "Exámenes",
+        "Reglamentos",
+        "Organizadores curriculares"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q094",
+      "categoria": "NEM",
+      "pregunta": "¿Qué papel tiene la reflexión docente?",
+      "opciones": [
+        "Ninguno",
+        "Secundario",
+        "Irrelevante",
+        "Mejora de la práctica"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q095",
+      "categoria": "NEM",
+      "pregunta": "¿Qué se busca con la educación humanista?",
+      "opciones": [
+        "Formación integral",
+        "Solo contenidos",
+        "Solo exámenes",
+        "Solo disciplina"
+      ],
+      "correcta": 0
+    },
+    {
+      "id": "q096",
+      "categoria": "NEM",
+      "pregunta": "¿Qué debe promover la escuela?",
+      "opciones": [
+        "Exclusión",
+        "Discriminación",
+        "Violencia",
+        "Convivencia respetuosa"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q097",
+      "categoria": "NEM",
+      "pregunta": "¿Qué favorece la participación comunitaria?",
+      "opciones": [
+        "Aislamiento escolar",
+        "Desinterés social",
+        "Separación",
+        "Vinculación escuela-comunidad"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q098",
+      "categoria": "NEM",
+      "pregunta": "¿Qué es una planeación didáctica?",
+      "opciones": [
+        "Documento para organizar la enseñanza",
+        "Castigo escolar",
+        "Reglamento interno",
+        "Acta administrativa"
+      ],
+      "correcta": 0
+    },
+    {
+      "id": "q099",
+      "categoria": "NEM",
+      "pregunta": "¿Qué caracteriza a la evaluación formativa?",
+      "opciones": [
+        "Solo calificación final",
+        "Solo examen",
+        "Solo promedio",
+        "Seguimiento continuo"
+      ],
+      "correcta": 3
+    },
+    {
+      "id": "q100",
+      "categoria": "NEM",
+      "pregunta": "¿Cuál es una finalidad de la Nueva Escuela Mexicana?",
+      "opciones": [
+        "Competencia individual",
+        "Exclusión",
+        "Memorización",
+        "Desarrollo integral y comunitario"
+      ],
+      "correcta": 3
+    }
+  ]
+}
